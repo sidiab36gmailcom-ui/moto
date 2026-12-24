@@ -4,44 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#0b63ce">
+<meta name="theme-color" content="#131921">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>سوق الدراجات النارية</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--fg:#14202b;--mute:#566675;--line:#d5dde4;--acc:#0b63ce;--on:#fff;--note:#fff2cc;--notefg:#5c4300}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#19232d;--fg:#e8eef4;--mute:#9fb0bf;--line:#2c3a47;--acc:#5aa5ff;--on:#08121c;--note:#3a2f0c;--notefg:#ffe59a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f161d;--card:#19232d;--fg:#e8eef4;--mute:#9fb0bf;--line:#2c3a47;--acc:#5aa5ff;--on:#08121c;--note:#3a2f0c;--notefg:#ffe59a;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;direction:rtl;font-size:15px;line-height:1.6}
-.wrap{max-width:980px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-size:24px;margin:0;font-weight:800}h2{font-size:20px;margin:8px 0 0}
-p{margin:4px 0}.mute{color:var(--mute)}
-.note{background:var(--note);color:var(--notefg);border-radius:8px;padding:6px 12px;margin:12px 0;font-size:13px}
-input,button{font:inherit;color:inherit}
-input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button.on,button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
-button.main{width:100%;margin-top:12px;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.item{padding:0;overflow:hidden;text-align:right;display:flex;flex-direction:column}
-.item div{padding:8px 12px}.price{color:var(--acc);font-weight:800}
-.none{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;padding:8px;background:var(--bg);color:var(--mute);font-size:12px}
-.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
-.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:12px;margin-top:12px}
-.ph{flex:0 0 100%;scroll-snap-align:center;margin:0;min-width:0}
-figcaption{text-align:center;color:var(--mute);font-size:13px}
-.detail{max-width:560px;margin:auto}
-.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
-label{display:block;margin-top:10px}label input{display:block;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+:root{--acc:#ff6a00;--dark:#131921;--fg:#161616;--mute:#666;--line:#e3e3e3;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#f2f3f5;color:var(--fg);font:15px/1.6 Cairo,Tahoma,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:10px 12px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:980px;margin:0 auto 8px}
+main{max-width:980px;margin:auto;padding:12px}
+input,button{font:inherit}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+header input{display:block;max-width:980px;margin:auto}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:20px;padding:6px 14px}
+button.main{display:block;width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:12px}
+button.on{background:var(--dark);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.chips button{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.card div{padding:8px 10px;display:flex;flex-direction:column;flex:1}
+.card img,.ph,.big{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.ph{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
+.price{color:#c43d00;font-weight:800;font-size:18px}.tag{color:#067d32;font-size:13px}
+.card button.main{margin-top:auto;padding:8px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.narrow{max-width:520px;margin:auto}
+.thumbs{display:flex;gap:8px;margin-top:8px}.thumbs img{width:33%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+label{display:block;margin-top:10px}
 </style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
+<header id="top"></header>
+<main id="app"></main>
 <script>
 // ====== إعداداتك ======
 const MERCHANT={"بنكيلي":"000000","السداد":"000000"}; // ضع رموز التاجر الحقيقية
@@ -151,87 +146,88 @@ Royal Enfield|Meteor 350|0
 const bikes=RAW.trim().split("\n").map((l,i)=>{const [brand,model,p]=l.split("|");return{id:i+1,name:brand+" "+model,type:brand,price:+p}});
 const STATE="جديدة"; // حالة الدراجات المعروضة
 const CC=[125,97,153,249,599,998,599,321,155,689,890,321,155,660,1199,124,124,562,155,155,292,1679,399,689,98,125,125,471,649,998,599,999,471,249,449,1084,745,125,153,330,471,1833,149,109,124,755,124,124,124,149,599,999,749,1340,645,644,398,400,645,0,1783,113,155,296,399,636,998,998,649,948,1043,649,652,249,649,773,1254,999,853,313,1170,125,373,1301,690,373,937,1103,1158,803,1158,150,150,200,373,160,312,349,411,349];
-function describe(b){
- const c=CC[b.id-1];
- const use=!c?"":c<=160?"مناسبة للتنقل اليومي داخل المدينة.":c<=450?"متوسطة القوة، مناسبة للمدينة والطرق.":"قوية، مناسبة للمسافات الطويلة.";
- return `<div class="box"><dl><dt>الماركة</dt><dd dir="auto">${b.type}</dd><dt>المحرك</dt><dd>${c?c+" سم³ تقريباً":"اسأل البائع"}</dd><dt>الحالة</dt><dd>${STATE}</dd></dl><p>دراجة <bdi>${b.name}</bdi>، حالتها ${STATE}. ${use}</p></div>`;
-}
 const money=n=>n?n.toLocaleString("en-US")+" أوقية":"السعر عند الطلب";
-const demo=/claude/.test(location.hostname);
-const cache={};
-function photos(b){
- return cache[b.id]||(cache[b.id]=fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=800&gsrsearch="+encodeURIComponent('"'+b.name+'" filetype:bitmap'))
- .then(r=>r.json()).then(j=>Object.values(j.query?.pages||{}).sort((a,c)=>a.index-c.index).map(p=>p.imageinfo[0]))
- .catch(()=>{delete cache[b.id];return[]}));
-}
-const empty=()=>`<span class="none">${demo?"الصور الحقيقية تظهر بعد النشر على Vercel":"لا توجد صورة"}</span>`;
-const img=(p,b)=>`<img src="${p.thumburl}" alt="${b.name}" loading="lazy">`;
-const app=document.getElementById("app");
-const note='<div class="note">نموذج أولي: الصور توضيحية للطراز من ويكيميديا، وليست للدراجة المعروضة للبيع.</div>';
-let q="",type="الكل",pay=null;
-let user=null,installer=null;
+const app=document.getElementById("app"),top_=document.getElementById("top");
+const $=id=>document.getElementById(id);
+let user=null,installer=null,q="",brand="الكل",pay=null;
 try{user=JSON.parse(localStorage.getItem("user"))}catch{}
 const keep=u=>{user=u;try{u?localStorage.setItem("user",JSON.stringify(u)):localStorage.removeItem("user")}catch{}};
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
-if("serviceWorker" in navigator&&!demo)navigator.serviceWorker.register("/sw.js");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
 const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
-function account(done,mode="login"){
- const reg=mode==="register";
- app.innerHTML=`<div class="detail"><button id="back">رجوع</button><div class="box">${user?`<h2 id="who"></h2><p dir="ltr">${user.phone}</p><button class="main" id="out">تسجيل الخروج</button>`:`<h2>${reg?"فتح حساب جديد":"تسجيل الدخول"}</h2><form id="a">${reg?'<label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label>':""}<label>رقم الهاتف<input name="phone" type="tel" required autocomplete="username"></label><label>كلمة السر<input name="password" type="password" required minlength="6" autocomplete="${reg?"new":"current"}-password"></label><button class="main">${reg?"فتح الحساب":"دخول"}</button><p id="msg" role="status"></p></form><button id="sw">${reg?"لدي حساب":"فتح حساب جديد"}</button>`}</div></div>`;
- document.getElementById("back").onclick=done;
- if(user){document.getElementById("who").textContent=user.name||"حسابي";document.getElementById("out").onclick=()=>{keep(null);account(done)};return}
- document.getElementById("sw").onclick=()=>account(done,reg?"login":"register");
- document.getElementById("a").onsubmit=async e=>{
-  e.preventDefault();const f=e.target.elements,msg=document.getElementById("msg");
-  if(demo){msg.textContent="تجربة فقط: الحسابات تعمل بعد النشر على Vercel.";return}
+
+// الصور: صورك أولاً (photos/رقم-1.jpg و -2 و -3)، وإلا صورة واحدة توضيحية للطراز
+const cache={};
+const exists=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(src);i.onerror=()=>ok(null);i.src=src});
+async function load(b){
+ if(await exists(`photos/${b.id}-1.jpg`)){
+  const rest=await Promise.all([2,3].map(n=>exists(`photos/${b.id}-${n}.jpg`)));
+  return{own:true,list:[`photos/${b.id}-1.jpg`,...rest.filter(Boolean)]};
+ }
+ for(const term of [`"${b.name}"`,`${b.name} motorcycle`]){
+  const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url&iiurlwidth=800&gsrsearch="+encodeURIComponent(term+" filetype:bitmap"));
+  const p=Object.values((await r.json()).query?.pages||{})[0];
+  if(p)return{own:false,list:[p.imageinfo[0].thumburl],source:p.imageinfo[0].descriptionurl};
+ }
+ return{own:false,list:[]};
+}
+const photos=b=>cache[b.id]||(cache[b.id]=load(b).catch(e=>{delete cache[b.id];throw e}));
+const cc=b=>CC[b.id-1]?CC[b.id-1]+" سم³":"اسأل البائع";
+
+function login(){
+ top_.innerHTML='<div class="bar"><b>سوق الدراجات النارية</b></div>';
+ app.innerHTML=`<div class="box narrow"><h2>مرحباً بك</h2><p>اكتب رقم هاتفك وكلمة السر. إذا لم يكن لك حساب، يُفتح تلقائياً.</p><form id="a"><label>رقم الهاتف<input name="phone" type="tel" required autocomplete="username"></label><label>كلمة السر (6 أحرف أو أكثر)<input name="password" type="password" minlength="6" required autocomplete="current-password"></label><button class="main">دخول</button><p id="msg" role="status"></p></form></div>`;
+ $("a").onsubmit=async e=>{
+  e.preventDefault();const f=e.target.elements,msg=$("msg");
+  const body={phone:digits(f.phone.value),password:f.password.value};
+  const call=mode=>fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,mode})});
   msg.textContent="لحظة...";
   try{
-   const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,name:f.name?.value,phone:digits(f.phone.value),password:f.password.value})});
+   let r=await call("login");
+   if(r.status===401){r=await call("register");if(r.status===409){msg.textContent="كلمة السر خطأ.";return}}
    const j=await r.json();
    if(!r.ok){msg.textContent=j.error;return}
-   keep(j);done();
-  }catch{msg.textContent="تعذر الاتصال، حاول مرة أخرى."}
+   keep(j);home();
+  }catch{msg.textContent="تعذر الاتصال. حاول مرة أخرى."}
  };
 }
-async function install(){
- if(installer){installer.prompt();installer=null}
- else document.getElementById("how").textContent="من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية». على آيفون: زر المشاركة في Safari.";
-}
 function home(){
- app.innerHTML=`<h1>سوق الدراجات النارية</h1><p class="mute">اختر دراجتك وادفع عبر بنكيلي أو السداد</p><div class="chips"><button id="me">${user?"حسابي":"تسجيل الدخول"}</button><button id="inst">تثبيت التطبيق</button></div><p id="how" class="mute"></p>${note}
- <input type="search" id="q" placeholder="ابحث باسم الدراجة" aria-label="بحث">
- <div class="chips">${["الكل",...new Set(bikes.map(b=>b.type))].map(t=>`<button data-t="${t}" class="${t===type?"on":""}">${t}</button>`).join("")}</div><div class="grid" id="list"></div>`;
- document.getElementById("me").onclick=()=>account(home);document.getElementById("inst").onclick=install;
- const inp=document.getElementById("q");inp.value=q;inp.oninput=()=>{q=inp.value;list()};
- app.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>{type=el.dataset.t;home()});
+ if(!user)return login();
+ top_.innerHTML=`<div class="bar"><b>سوق الدراجات النارية</b><span><button id="inst">تثبيت</button> <button id="out">خروج</button></span></div><input id="q" type="search" placeholder="ابحث عن دراجة..." aria-label="بحث">`;
+ app.innerHTML=`<p id="how"></p><div class="chips">${["الكل",...new Set(bikes.map(b=>b.type))].map(t=>`<button data-t="${t}" class="${t===brand?"on":""}">${t}</button>`).join("")}</div><div class="grid" id="list"></div>`;
+ $("q").value=q;$("q").oninput=()=>{q=$("q").value;list()};
+ $("out").onclick=()=>{keep(null);login()};
+ $("inst").onclick=()=>{if(installer){installer.prompt();installer=null}else $("how").textContent="من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»."};
+ app.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>{brand=el.dataset.t;home()});
  list();
 }
+let io;
 function list(){
- const r=bikes.filter(b=>(type==="الكل"||b.type===type)&&b.name.toLowerCase().includes(q.trim().toLowerCase()));
- const l=document.getElementById("list");
- l.innerHTML=r.map(b=>`<button class="item" data-id="${b.id}"><span class="ph" data-ph="${b.id}">${empty()}</span><div><b dir="auto">${b.name}</b><p class="price">${money(b.price)}</p></div></button>`).join("")||'<p>لا توجد دراجة بهذا الاسم.</p>';
- l.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{pay=null;detail(bikes.find(b=>b.id==el.dataset.id));scrollTo(0,0)});
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=bikes[e.target.dataset.ph-1];photos(b).then(p=>{if(p[0])e.target.innerHTML=img(p[0],b)})}),{rootMargin:"200px"});
- l.querySelectorAll("[data-ph]").forEach(el=>io.observe(el));
+ const r=bikes.filter(b=>(brand==="الكل"||b.type===brand)&&b.name.toLowerCase().includes(q.trim().toLowerCase()));
+ $("list").innerHTML=r.map(b=>`<article class="card" data-id="${b.id}" tabindex="0"><span class="ph">جارٍ التحميل...</span><div><b dir="auto">${b.name}</b><span>${cc(b)}</span><span class="tag">${STATE}</span><span class="price">${money(b.price)}</span><button class="main">اشتر الآن</button></div></article>`).join("")||"<p>لا توجد نتيجة.</p>";
+ io?.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,b=bikes[el.dataset.id-1];
+  photos(b).then(p=>{if(!p.list.length){el.remove();return}el.firstElementChild.outerHTML=`<img src="${p.list[0]}" alt="${b.name}">`}).catch(()=>{el.firstElementChild.textContent="تحقق من الإنترنت"})}),{rootMargin:"200px"});
+ document.querySelectorAll(".card").forEach(el=>{io.observe(el);el.onclick=()=>detail(bikes[el.dataset.id-1]);el.onkeydown=e=>{if(e.key==="Enter")el.click()}});
 }
 function detail(b){
- app.innerHTML=`<div class="detail"><button id="back">رجوع إلى السوق</button>
- <div class="gal" id="gal"><figure class="ph">${empty()}</figure></div>
- <h2 dir="auto">${b.name}</h2><p class="price">${money(b.price)}</p>${describe(b)}
- <div id="buy"><button class="main" id="go">اضغط هنا للشراء</button></div></div>`;
- document.getElementById("back").onclick=()=>{home();scrollTo(0,0)};
- document.getElementById("go").onclick=()=>checkout(b);
- const g=document.getElementById("gal");
- photos(b).then(p=>{if(p.length)g.innerHTML=p.map((x,i)=>`<figure class="ph">${img(x,b)}<figcaption>${i+1} من ${p.length}، اسحب للمزيد. <a href="${x.descriptionurl}" target="_blank" rel="noopener">المصدر والترخيص</a></figcaption></figure>`).join("")});
+ pay=null;scrollTo(0,0);
+ top_.innerHTML='<div class="bar"><button id="back">رجوع</button><b>تفاصيل الدراجة</b></div>';
+ app.innerHTML=`<div class="narrow"><div id="gal"><span class="ph">جارٍ التحميل...</span></div><div class="box"><h2 dir="auto">${b.name}</h2><div class="price">${money(b.price)}</div><dl><dt>الماركة</dt><dd>${b.type}</dd><dt>المحرك</dt><dd>${cc(b)}</dd><dt>الحالة</dt><dd>${STATE}</dd><dt>الدفع</dt><dd>بنكيلي أو السداد</dd></dl></div><div id="buy"><button class="main" id="go">اشتر الآن</button></div></div>`;
+ $("back").onclick=home;$("go").onclick=()=>checkout(b);
+ const g=$("gal");
+ photos(b).then(p=>{
+  if(!p.list.length){g.innerHTML='<span class="ph">الصور قريباً</span>';return}
+  g.innerHTML=`<img class="big" id="big" src="${p.list[0]}" alt="${b.name}">`+(p.list.length>1?`<div class="thumbs">${p.list.map((x,i)=>`<img src="${x}" alt="صورة ${i+1}">`).join("")}</div>`:"")+(p.own?"":`<small>صورة توضيحية للطراز، وقد يختلف اللون. <a href="${p.source}" target="_blank" rel="noopener">المصدر</a></small>`);
+  g.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>$("big").src=t.src);
+ }).catch(()=>{g.innerHTML='<span class="ph">تحقق من الإنترنت</span>'});
 }
 function checkout(b){
- if(!user&&!demo){account(()=>{detail(b);if(user)checkout(b)});return}
- const box=document.getElementById("buy");
- box.innerHTML=`<div class="box"><b>اختر طريقة الدفع</b><div class="pay">${Object.keys(MERCHANT).map(p=>`<button data-p="${p}" class="${p===pay?"on":""}">${p}</button>`).join("")}</div>
- ${pay?`<dl style="margin-top:12px"><dt>رمز التاجر</dt><dd>${MERCHANT[pay]}</dd><dt>المبلغ</dt><dd>${money(b.price)}</dd></dl>
- <form id="f"><label>الاسم<input name="name" required maxlength="80"></label><label>رقم الهاتف<input name="phone" type="tel" required maxlength="20"></label><label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label><button class="main">موافق، أرسل الطلب</button><p id="msg" role="status"></p></form>`:""}</div>`;
+ const box=$("buy");
+ box.innerHTML=`<div class="box"><b>اختر طريقة الدفع</b><p>${Object.keys(MERCHANT).map(p=>`<button data-p="${p}" class="${p===pay?"on":""}">${p}</button>`).join(" ")}</p>
+ ${pay?`<dl><dt>رمز التاجر</dt><dd>${MERCHANT[pay]}</dd><dt>المبلغ</dt><dd>${money(b.price)}</dd></dl><form id="f"><label>الاسم<input name="name" required maxlength="80"></label><label>رقم الهاتف<input name="phone" type="tel" required maxlength="20" value="${user.phone}"></label><label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label><button class="main">موافق، أرسل الطلب</button><p id="msg" role="status"></p></form>`:""}</div>`;
  box.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>{pay=el.dataset.p;checkout(b)});
- if(pay)document.getElementById("f").onsubmit=e=>{e.preventDefault();send(e.target,b)};
+ if(pay)$("f").onsubmit=e=>{e.preventDefault();send(e.target,b)};
 }
 async function shrink(file){
  const i=await createImageBitmap(file),k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");
@@ -239,8 +235,7 @@ async function shrink(file){
  return c.toDataURL("image/jpeg",.8).split(",")[1];
 }
 async function send(f,b){
- const msg=document.getElementById("msg"),btn=f.querySelector("button");
- if(demo){msg.textContent="تجربة فقط: لم يُرسل أي شيء. الإرسال يعمل بعد النشر على Vercel.";return}
+ const msg=$("msg"),btn=f.querySelector("button");
  btn.disabled=true;msg.textContent="جارٍ الإرسال...";
  try{
   const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user.token,bike:b.name,price:b.price,pay,name:f.elements.name.value,phone:f.elements.phone.value,shot:await shrink(f.elements.shot.files[0])})});
