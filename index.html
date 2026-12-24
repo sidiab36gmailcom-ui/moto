@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b63ce">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<title>سوق الدراجات النارية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--fg:#14202b;--mute:#566675;--line:#d5dde4;--acc:#0b63ce;--on:#fff;--note:#fff2cc;--notefg:#5c4300}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#19232d;--fg:#e8eef4;--mute:#9fb0bf;--line:#2c3a47;--acc:#5aa5ff;--on:#08121c;--note:#3a2f0c;--notefg:#ffe59a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#19232d;--fg:#e8eef4;--mute:#9fb0bf;--line:#2c3a47;--acc:#5aa5ff;--on:#08121c;--note:#3a2f0c;--notefg:#ffe59a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;direction:rtl;font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0;font-weight:800}h2{font-size:20px;margin:8px 0 0}
+p{margin:4px 0}.mute{color:var(--mute)}
+.note{background:var(--note);color:var(--notefg);border-radius:8px;padding:6px 12px;margin:12px 0;font-size:13px}
+input,button{font:inherit;color:inherit}
+input[type=search]{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.main{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+button.main{width:100%;margin-top:12px;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{padding:0;overflow:hidden;text-align:right;display:flex;flex-direction:column}
+.item div{padding:8px 12px}.price{color:var(--acc);font-weight:800}
+.none{display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:4/3;padding:8px;background:var(--bg);color:var(--mute);font-size:12px}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:12px;margin-top:12px}
+.ph{flex:0 0 100%;scroll-snap-align:center;margin:0;min-width:0}
+figcaption{text-align:center;color:var(--mute);font-size:13px}
+.detail{max-width:560px;margin:auto}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
+label{display:block;margin-top:10px}label input{display:block;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+// ====== إعداداتك ======
+const MERCHANT={"بنكيلي":"000000","السداد":"000000"}; // ضع رموز التاجر الحقيقية
+// الطرازات: "الماركة|الطراز|السعر بالأوقية"
+const RAW=`
+Yamaha|YBR125|0
+Yamaha|YB100|0
+Yamaha|FZ16|0
+Yamaha|FZ25|0
+Yamaha|FZS600|0
+Yamaha|YZF-R1|0
+Yamaha|YZF-R6|0
+Yamaha|YZF-R3|0
+Yamaha|YZF-R15|0
+Yamaha|MT-07|0
+Yamaha|MT-09|0
+Yamaha|MT-03|0
+Yamaha|MT-15|0
+Yamaha|XT660|0
+Yamaha|XT1200Z|0
+Yamaha|DT125|0
+Yamaha|XTZ125|0
+Yamaha|TMAX|0
+Yamaha|NMAX|0
+Yamaha|Aerox|0
+Yamaha|XMAX|0
+Yamaha|V-Max|0
+Yamaha|SR400|0
+Yamaha|Ténéré 700|0
+Yamaha|RX100|0
+Honda|CG125|0
+Honda|CB125F|0
+Honda|CB500F|0
+Honda|CB650R|0
+Honda|CB1000R|0
+Honda|CBR600RR|0
+Honda|CBR1000RR|0
+Honda|CBR500R|0
+Honda|CRF250L|0
+Honda|CRF450R|0
+Honda|Africa Twin|0
+Honda|NC750X|0
+Honda|PCX|0
+Honda|SH150i|0
+Honda|Forza|0
+Honda|Rebel 500|0
+Honda|Gold Wing|0
+Honda|XR150L|0
+Honda|Wave 110|0
+Honda|Super Cub|0
+Honda|Transalp|0
+Honda|Monkey|0
+Honda|Grom|0
+Suzuki|GN125|0
+Suzuki|GS150R|0
+Suzuki|GSX-R600|0
+Suzuki|GSX-R1000|0
+Suzuki|GSX-S750|0
+Suzuki|Hayabusa|0
+Suzuki|V-Strom 650|0
+Suzuki|DR650|0
+Suzuki|DR-Z400|0
+Suzuki|Burgman|0
+Suzuki|SV650|0
+Suzuki|Intruder|0
+Suzuki|Boulevard M109R|0
+Suzuki|GD110|0
+Suzuki|Gixxer|0
+Kawasaki|Ninja 300|0
+Kawasaki|Ninja 400|0
+Kawasaki|Ninja ZX-6R|0
+Kawasaki|Ninja ZX-10R|0
+Kawasaki|Ninja H2|0
+Kawasaki|Z650|0
+Kawasaki|Z900|0
+Kawasaki|Z1000|0
+Kawasaki|Versys 650|0
+Kawasaki|KLR650|0
+Kawasaki|KLX250|0
+Kawasaki|Vulcan S|0
+Kawasaki|W800|0
+BMW|R1250GS|0
+BMW|S1000RR|0
+BMW|F850GS|0
+BMW|G310R|0
+BMW|R nineT|0
+KTM|125 Duke|0
+KTM|390 Duke|0
+KTM|1290 Super Duke|0
+KTM|690 Enduro|0
+KTM|390 Adventure|0
+Ducati|Monster|0
+Ducati|Panigale V4|0
+Ducati|Multistrada|0
+Ducati|Scrambler|0
+Ducati|Diavel|0
+Bajaj|Boxer|0
+Bajaj|Pulsar 150|0
+Bajaj|Pulsar NS200|0
+Bajaj|Dominar 400|0
+TVS|Apache RTR 160|0
+TVS|Apache RR 310|0
+Royal Enfield|Classic 350|0
+Royal Enfield|Himalayan|0
+Royal Enfield|Meteor 350|0
+`;
+const bikes=RAW.trim().split("\n").map((l,i)=>{const [brand,model,p]=l.split("|");return{id:i+1,name:brand+" "+model,type:brand,price:+p}});
+const STATE="جديدة"; // حالة الدراجات المعروضة
+const CC=[125,97,153,249,599,998,599,321,155,689,890,321,155,660,1199,124,124,562,155,155,292,1679,399,689,98,125,125,471,649,998,599,999,471,249,449,1084,745,125,153,330,471,1833,149,109,124,755,124,124,124,149,599,999,749,1340,645,644,398,400,645,0,1783,113,155,296,399,636,998,998,649,948,1043,649,652,249,649,773,1254,999,853,313,1170,125,373,1301,690,373,937,1103,1158,803,1158,150,150,200,373,160,312,349,411,349];
+function describe(b){
+ const c=CC[b.id-1];
+ const use=!c?"":c<=160?"مناسبة للتنقل اليومي داخل المدينة.":c<=450?"متوسطة القوة، مناسبة للمدينة والطرق.":"قوية، مناسبة للمسافات الطويلة.";
+ return `<div class="box"><dl><dt>الماركة</dt><dd dir="auto">${b.type}</dd><dt>المحرك</dt><dd>${c?c+" سم³ تقريباً":"اسأل البائع"}</dd><dt>الحالة</dt><dd>${STATE}</dd></dl><p>دراجة <bdi>${b.name}</bdi>، حالتها ${STATE}. ${use}</p></div>`;
+}
+const money=n=>n?n.toLocaleString("en-US")+" أوقية":"السعر عند الطلب";
+const demo=/claude/.test(location.hostname);
+const cache={};
+function photos(b){
+ return cache[b.id]||(cache[b.id]=fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=800&gsrsearch="+encodeURIComponent('"'+b.name+'" filetype:bitmap'))
+ .then(r=>r.json()).then(j=>Object.values(j.query?.pages||{}).sort((a,c)=>a.index-c.index).map(p=>p.imageinfo[0]))
+ .catch(()=>{delete cache[b.id];return[]}));
+}
+const empty=()=>`<span class="none">${demo?"الصور الحقيقية تظهر بعد النشر على Vercel":"لا توجد صورة"}</span>`;
+const img=(p,b)=>`<img src="${p.thumburl}" alt="${b.name}" loading="lazy">`;
+const app=document.getElementById("app");
+const note='<div class="note">نموذج أولي: الصور توضيحية للطراز من ويكيميديا، وليست للدراجة المعروضة للبيع.</div>';
+let q="",type="الكل",pay=null;
+let user=null,installer=null;
+try{user=JSON.parse(localStorage.getItem("user"))}catch{}
+const keep=u=>{user=u;try{u?localStorage.setItem("user",JSON.stringify(u)):localStorage.removeItem("user")}catch{}};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
+if("serviceWorker" in navigator&&!demo)navigator.serviceWorker.register("/sw.js");
+const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+function account(done,mode="login"){
+ const reg=mode==="register";
+ app.innerHTML=`<div class="detail"><button id="back">رجوع</button><div class="box">${user?`<h2 id="who"></h2><p dir="ltr">${user.phone}</p><button class="main" id="out">تسجيل الخروج</button>`:`<h2>${reg?"فتح حساب جديد":"تسجيل الدخول"}</h2><form id="a">${reg?'<label>الاسم<input name="name" required maxlength="80" autocomplete="name"></label>':""}<label>رقم الهاتف<input name="phone" type="tel" required autocomplete="username"></label><label>كلمة السر<input name="password" type="password" required minlength="6" autocomplete="${reg?"new":"current"}-password"></label><button class="main">${reg?"فتح الحساب":"دخول"}</button><p id="msg" role="status"></p></form><button id="sw">${reg?"لدي حساب":"فتح حساب جديد"}</button>`}</div></div>`;
+ document.getElementById("back").onclick=done;
+ if(user){document.getElementById("who").textContent=user.name||"حسابي";document.getElementById("out").onclick=()=>{keep(null);account(done)};return}
+ document.getElementById("sw").onclick=()=>account(done,reg?"login":"register");
+ document.getElementById("a").onsubmit=async e=>{
+  e.preventDefault();const f=e.target.elements,msg=document.getElementById("msg");
+  if(demo){msg.textContent="تجربة فقط: الحسابات تعمل بعد النشر على Vercel.";return}
+  msg.textContent="لحظة...";
+  try{
+   const r=await fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,name:f.name?.value,phone:digits(f.phone.value),password:f.password.value})});
+   const j=await r.json();
+   if(!r.ok){msg.textContent=j.error;return}
+   keep(j);done();
+  }catch{msg.textContent="تعذر الاتصال، حاول مرة أخرى."}
+ };
+}
+async function install(){
+ if(installer){installer.prompt();installer=null}
+ else document.getElementById("how").textContent="من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية». على آيفون: زر المشاركة في Safari.";
+}
+function home(){
+ app.innerHTML=`<h1>سوق الدراجات النارية</h1><p class="mute">اختر دراجتك وادفع عبر بنكيلي أو السداد</p><div class="chips"><button id="me">${user?"حسابي":"تسجيل الدخول"}</button><button id="inst">تثبيت التطبيق</button></div><p id="how" class="mute"></p>${note}
+ <input type="search" id="q" placeholder="ابحث باسم الدراجة" aria-label="بحث">
+ <div class="chips">${["الكل",...new Set(bikes.map(b=>b.type))].map(t=>`<button data-t="${t}" class="${t===type?"on":""}">${t}</button>`).join("")}</div><div class="grid" id="list"></div>`;
+ document.getElementById("me").onclick=()=>account(home);document.getElementById("inst").onclick=install;
+ const inp=document.getElementById("q");inp.value=q;inp.oninput=()=>{q=inp.value;list()};
+ app.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>{type=el.dataset.t;home()});
+ list();
+}
+function list(){
+ const r=bikes.filter(b=>(type==="الكل"||b.type===type)&&b.name.toLowerCase().includes(q.trim().toLowerCase()));
+ const l=document.getElementById("list");
+ l.innerHTML=r.map(b=>`<button class="item" data-id="${b.id}"><span class="ph" data-ph="${b.id}">${empty()}</span><div><b dir="auto">${b.name}</b><p class="price">${money(b.price)}</p></div></button>`).join("")||'<p>لا توجد دراجة بهذا الاسم.</p>';
+ l.querySelectorAll("[data-id]").forEach(el=>el.onclick=()=>{pay=null;detail(bikes.find(b=>b.id==el.dataset.id));scrollTo(0,0)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=bikes[e.target.dataset.ph-1];photos(b).then(p=>{if(p[0])e.target.innerHTML=img(p[0],b)})}),{rootMargin:"200px"});
+ l.querySelectorAll("[data-ph]").forEach(el=>io.observe(el));
+}
+function detail(b){
+ app.innerHTML=`<div class="detail"><button id="back">رجوع إلى السوق</button>
+ <div class="gal" id="gal"><figure class="ph">${empty()}</figure></div>
+ <h2 dir="auto">${b.name}</h2><p class="price">${money(b.price)}</p>${describe(b)}
+ <div id="buy"><button class="main" id="go">اضغط هنا للشراء</button></div></div>`;
+ document.getElementById("back").onclick=()=>{home();scrollTo(0,0)};
+ document.getElementById("go").onclick=()=>checkout(b);
+ const g=document.getElementById("gal");
+ photos(b).then(p=>{if(p.length)g.innerHTML=p.map((x,i)=>`<figure class="ph">${img(x,b)}<figcaption>${i+1} من ${p.length}، اسحب للمزيد. <a href="${x.descriptionurl}" target="_blank" rel="noopener">المصدر والترخيص</a></figcaption></figure>`).join("")});
+}
+function checkout(b){
+ if(!user&&!demo){account(()=>{detail(b);if(user)checkout(b)});return}
+ const box=document.getElementById("buy");
+ box.innerHTML=`<div class="box"><b>اختر طريقة الدفع</b><div class="pay">${Object.keys(MERCHANT).map(p=>`<button data-p="${p}" class="${p===pay?"on":""}">${p}</button>`).join("")}</div>
+ ${pay?`<dl style="margin-top:12px"><dt>رمز التاجر</dt><dd>${MERCHANT[pay]}</dd><dt>المبلغ</dt><dd>${money(b.price)}</dd></dl>
+ <form id="f"><label>الاسم<input name="name" required maxlength="80"></label><label>رقم الهاتف<input name="phone" type="tel" required maxlength="20"></label><label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label><button class="main">موافق، أرسل الطلب</button><p id="msg" role="status"></p></form>`:""}</div>`;
+ box.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>{pay=el.dataset.p;checkout(b)});
+ if(pay)document.getElementById("f").onsubmit=e=>{e.preventDefault();send(e.target,b)};
+}
+async function shrink(file){
+ const i=await createImageBitmap(file),k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");
+ c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",.8).split(",")[1];
+}
+async function send(f,b){
+ const msg=document.getElementById("msg"),btn=f.querySelector("button");
+ if(demo){msg.textContent="تجربة فقط: لم يُرسل أي شيء. الإرسال يعمل بعد النشر على Vercel.";return}
+ btn.disabled=true;msg.textContent="جارٍ الإرسال...";
+ try{
+  const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user.token,bike:b.name,price:b.price,pay,name:f.elements.name.value,phone:f.elements.phone.value,shot:await shrink(f.elements.shot.files[0])})});
+  if(r.status===401){keep(null);msg.textContent="انتهت الجلسة، سجّل الدخول من جديد.";btn.disabled=false;return}
+  if(!r.ok)throw 0;
+  msg.textContent="وصل طلبك. سنتحقق من التحويل ونتصل بك.";
+ }catch{btn.disabled=false;msg.textContent="لم يُرسل الطلب. حاول مرة أخرى."}
+}
+home();
+</script>
+</body>
+</html>
