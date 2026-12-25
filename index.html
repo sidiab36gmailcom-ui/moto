@@ -4,42 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#131921">
+<meta name="theme-color" content="#ff6a00">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>سوق الدراجات النارية</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
-:root{--acc:#ff6a00;--dark:#131921;--fg:#161616;--mute:#666;--line:#e3e3e3;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:#f2f3f5;color:var(--fg);font:15px/1.6 Cairo,Tahoma,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:10px 12px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:980px;margin:0 auto 8px;flex-wrap:wrap}
-main{max-width:980px;margin:auto;padding:12px}
-input,button,select{font:inherit}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-header input{display:block;max-width:980px;margin:auto}
-button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:20px;padding:6px 14px}
-button.main{display:block;width:100%;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:12px}
-button.on{background:var(--dark);color:#fff}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}.chips button{flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.card div{padding:8px 10px;display:flex;flex-direction:column;flex:1}
-.card img,.ph,.big{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
-.ph{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
-.price{color:#c43d00;font-weight:800;font-size:18px}.tag{color:#067d32;font-size:13px}
-.card button.main{margin-top:auto;padding:8px}
-.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
-.narrow{max-width:560px;margin:auto}
-.thumbs{display:flex;gap:8px;margin-top:8px}.thumbs img{width:33.3%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--line);border-radius:8px;cursor:pointer}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:var(--mute)}dd{margin:0;font-weight:600}
-label{display:block;margin-top:10px}
+:root{
+  --acc:#ff6a00;
+  --acc-dark:#e05600;
+  --bg:#f5f6f8;
+  --card:#ffffff;
+  --fg:#1b1d21;
+  --mute:#6b7280;
+  --line:#e6e8ec;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 Cairo,Tahoma,sans-serif;padding-bottom:74px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px 8px}
+.top-row{display:flex;align-items:center;gap:8px;max-width:1040px;margin:0 auto 8px}
+.brand{font-weight:800;font-size:17px;color:var(--acc);white-space:nowrap;cursor:pointer}
+.search-wrap{flex:1;display:flex;align-items:center;background:#f2f3f5;border:1.5px solid var(--fg);border-radius:999px;padding:2px 4px 2px 12px}
+.search-wrap input{flex:1;border:0;background:transparent;padding:7px 4px;font:inherit;outline:none}
+.search-wrap button{border:0;background:var(--fg);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:16px;max-width:1040px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;background:none;padding:6px 2px 8px;font:inherit;font-weight:700;color:var(--mute);white-space:nowrap;cursor:pointer;position:relative}
+.tabs button.on{color:var(--fg)}
+.tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--fg)}
+
+main{max-width:1040px;margin:0 auto;padding:10px 12px}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(90deg,#fff3eb,#ffe6d5);border:1px solid #ffd4b8;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.banner b{display:block;font-size:14px}
+.banner small{color:#5c3a21}
+.banner button{border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.chips button.on{background:#fff3eb;border-color:var(--acc);color:var(--acc-dark)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s ease}
+.card:active{transform:scale(.99)}
+.thumb{position:relative;width:100%;aspect-ratio:4/3;background:#fafafa;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.badge-2{position:absolute;bottom:6px;left:6px;background:rgba(19,25,33,.78);color:#fff;font-size:11px;padding:2px 7px;border-radius:999px}
+.card-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.price-top{color:var(--fg);font-weight:800;font-size:16px;line-height:1.2}
+.price-top span{font-size:12px;font-weight:700;color:var(--mute)}
+.title{font-size:13px;font-weight:700;color:#222;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:11.5px;color:var(--mute)}
+.buy-mini{margin-top:auto;padding-top:6px}
+.buy-mini button{width:100%;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px}
+
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px}
+.narrow{max-width:560px;margin:0 auto}
+.big-wrap{width:100%;aspect-ratio:4/3;background:#fafafa;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.big-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.two-shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two-shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--line);cursor:pointer}
+.two-shots img.on{border-color:var(--acc)}
+
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 0}
+dt{color:var(--mute)}dd{margin:0;font-weight:700}
+label{display:block;margin-top:10px;font-weight:700;font-size:13px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;margin-top:4px}
+button.main{width:100%;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:12px;cursor:pointer;font-size:15px}
+button.ghost{border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px}
+.bottom-nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-size:11px;font-weight:700;color:var(--mute);cursor:pointer;padding:2px}
+.bottom-nav button.on{color:var(--acc)}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
 </style>
 </head>
 <body>
 <header id="top"></header>
 <main id="app"></main>
+<nav class="bottom-nav" id="nav"></nav>
+
 <script>
-const MERCHANT={"بنكيلي":"000000","السداد":"000000"};
-const RAW=`
+const MERCHANT = {"بنكيلي":"000000","السداد":"000000"};
+const STATE = "جديدة";
+// صورة افتراضية نظيفة وموحدة (تُستبدل تلقائياً بصورتَي الدراجة من لوحة التحكم)
+const FALLBACK_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+  '<rect width="800" height="600" fill="#f3f4f6"/>' +
+  '<circle cx="400" cy="260" r="95" fill="#e5e7eb"/>' +
+  '<path d="M230 390c40-65 100-95 170-95s130 30 170 95" fill="none" stroke="#9ca3af" stroke-width="18" stroke-linecap="round"/>' +
+  '<text x="400" y="475" text-anchor="middle" font-family="Cairo,Tahoma,sans-serif" font-size="30" fill="#6b7280">صورة الدراجة قريباً</text>' +
+  '</svg>'
+);
+
+const RAW = `
 Yamaha|YBR125|0
 Yamaha|YB100|0
 Yamaha|FZ16|0
@@ -141,161 +200,340 @@ Royal Enfield|Classic 350|0
 Royal Enfield|Himalayan|0
 Royal Enfield|Meteor 350|0
 `;
-const bikes=RAW.trim().split("\n").map((l,i)=>{const [brand,model,p]=l.split("|");return{id:i+1,name:brand+" "+model,type:brand,price:+p}});
-const STATE="جديدة";
-const CC=[125,97,153,249,599,998,599,321,155,689,890,321,155,660,1199,124,124,562,155,155,292,1679,399,689,98,125,125,471,649,998,599,999,471,249,449,1084,745,125,153,330,471,1833,149,109,124,755,124,124,124,149,599,999,749,1340,645,644,398,400,645,0,1783,113,155,296,399,636,998,998,649,948,1043,649,652,249,649,773,1254,999,853,313,1170,125,373,1301,690,373,937,1103,1158,803,1158,150,150,200,373,160,312,349,411,349];
-const money=n=>n?Number(n).toLocaleString("en-US")+" أوقية":"السعر عند الطلب";
-const app=document.getElementById("app"),top_=document.getElementById("top");
-const $=id=>document.getElementById(id);
-let user=null,installer=null,q="",brand="الكل",pay=null,catalog={prices:{},photos:{}},adminKey="";
-try{user=JSON.parse(localStorage.getItem("user"))}catch{}
-try{adminKey=localStorage.getItem("adminKey")||""}catch{}
-const keep=u=>{user=u;try{u?localStorage.setItem("user",JSON.stringify(u)):localStorage.removeItem("user")}catch{}};
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
-const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+const CC = [125,97,153,249,599,998,599,321,155,689,890,321,155,660,1199,124,124,562,155,155,292,1679,399,689,98,125,125,471,649,998,599,999,471,249,449,1084,745,125,153,330,471,1833,149,109,124,755,124,124,124,149,599,999,749,1340,645,644,398,400,645,0,1783,113,155,296,399,636,998,998,649,948,1043,649,652,249,649,773,1254,999,853,313,1170,125,373,1301,690,373,937,1103,1158,803,1158,150,150,200,373,160,312,349,411,349];
+
+const bikes = RAW.trim().split("\n").map((l,i)=>{
+  const [brand,model,p] = l.split("|");
+  return { id:i+1, name:brand+" "+model, type:brand, price:+p };
+});
+
+const $ = id => document.getElementById(id);
+const topEl = $("top"), appEl = $("app"), navEl = $("nav");
+const digits = v => v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
+const cc = b => CC[b.id-1] ? CC[b.id-1]+" سم³" : "اسأل البائع";
+
+let user = null, installer = null, q = "", brand = "الكل", tab = "home", pendingBike = null;
+let catalog = { prices:{}, photos:{} };
+let adminKey = "";
+try{ user = JSON.parse(localStorage.getItem("user")); }catch{}
+try{ adminKey = localStorage.getItem("adminKey") || ""; }catch{}
+const keepUser = u => { user = u; try{ u ? localStorage.setItem("user", JSON.stringify(u)) : localStorage.removeItem("user"); }catch{} };
+
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installer = e; });
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+
+// صورتان فقط بنفس اللون (من لوحة التحكم أولاً، ثم ملفان محليان إن وُجدا، وإلا صورة موحدة)
+function twoPhotos(id){
+  const custom = (catalog.photos[id] || []).map(s => String(s || "").trim()).filter(Boolean).slice(0,2);
+  if(custom.length) return custom;
+  return [FALLBACK_IMG];
+}
+
+function priceHtml(n){
+  if(!n || Number(n) <= 0) return `<div class="price-top">السعر عند الطلب</div>`;
+  return `<div class="price-top">${Number(n).toLocaleString("en-US")} <span>أوقية</span></div>`;
+}
 
 async function syncCatalog(){
   try{
-    const r=await fetch("/api/admin");
-    if(!r.ok)return;
-    const j=await r.json();
-    catalog={prices:j.prices||{},photos:j.photos||{}};
-    bikes.forEach(b=>{if(catalog.prices[b.id]!==undefined)b.price=Number(catalog.prices[b.id])||0;});
+    const r = await fetch("/api/admin");
+    if(!r.ok) return;
+    const j = await r.json();
+    catalog = { prices: j.prices || {}, photos: j.photos || {} };
+    bikes.forEach(b => {
+      if(catalog.prices[b.id] !== undefined) b.price = Number(catalog.prices[b.id]) || 0;
+    });
   }catch{}
 }
 
-const cache={};
-const exists=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(src);i.onerror=()=>ok(null);i.src=src});
-const badWord=/engine|piston|cylinder|carburetor|exhaust|part|diagram|logo|valve|gear/i;
-async function load(b){
-  const custom=(catalog.photos[b.id]||[]).map(s=>String(s||"").trim()).filter(Boolean);
-  if(custom.length){
-    const chk=await Promise.all(custom.slice(0,3).map(exists));
-    const list=chk.filter(Boolean);
-    if(list.length)return{own:true,list};
-  }
-  const local=await Promise.all([1,2,3].map(n=>exists(`photos/${b.id}-${n}.jpg`)));
-  if(local.filter(Boolean).length)return{own:true,list:local.filter(Boolean)};
-  const r=await fetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=800&gsrsearch="+encodeURIComponent(b.name+" motorcycle filetype:bitmap"));
-  const pages=Object.values((await r.json()).query?.pages||{});
-  const good=pages.filter(p=>!badWord.test(p.title||"")&&p.imageinfo?.[0]?.thumburl);
-  const list=good.slice(0,3).map(p=>p.imageinfo[0].thumburl);
-  return{own:false,list,source:good[0]?.imageinfo?.[0]?.descriptionurl||""};
-}
-const photos=b=>cache[b.id]||(cache[b.id]=load(b).catch(e=>{delete cache[b.id];throw e}));
-const cc=b=>CC[b.id-1]?CC[b.id-1]+" سم³":"اسأل البائع";
-
-function login(){
-  top_.innerHTML='<div class="bar"><b>سوق الدراجات النارية</b></div>';
-  app.innerHTML=`<div class="box narrow"><h2>مرحباً بك</h2><p>اكتب رقم هاتفك وكلمة السر. إذا لم يكن لك حساب، يُفتح تلقائياً.</p><form id="a"><label>رقم الهاتف<input name="phone" type="tel" required autocomplete="username"></label><label>كلمة السر (6 أحرف أو أكثر)<input name="password" type="password" minlength="6" required autocomplete="current-password"></label><button class="main">دخول</button><p id="msg" role="status"></p></form></div>`;
-  $("a").onsubmit=async e=>{
-    e.preventDefault();const f=e.target.elements,msg=$("msg");
-    const body={phone:digits(f.phone.value),password:f.password.value};
-    const call=mode=>fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,mode})});
-    msg.textContent="لحظة...";
-    try{
-      let r=await call("login");
-      if(r.status===401){r=await call("register");if(r.status===409){msg.textContent="كلمة السر خطأ.";return}}
-      const j=await r.json();
-      if(!r.ok){msg.textContent=j.error||"تعذر الدخول";return}
-      keep(j);await syncCatalog();home();
-    }catch{msg.textContent="تعذر الاتصال. حاول مرة أخرى."}
-  };
+function renderNav(active){
+  navEl.innerHTML = `
+    <button class="${active==='home'?'on':''}" id="nHome">الرئيسية</button>
+    <button class="${active==='brands'?'on':''}" id="nBrands">الماركات</button>
+    <button class="${active==='admin'?'on':''}" id="nAdmin">التحكم</button>
+    <button class="${active==='account'?'on':''}" id="nAcc">${user ? 'حسابي' : 'دخول'}</button>
+  `;
+  $("nHome").onclick = () => { tab="home"; brand="الكل"; home(); };
+  $("nBrands").onclick = () => { tab="brands"; home(); };
+  $("nAdmin").onclick = () => { tab="admin"; adminPanel(); };
+  $("nAcc").onclick = () => { tab="account"; user ? accountView() : loginView(); };
 }
 
 function home(){
-  if(!user)return login();
-  top_.innerHTML=`<div class="bar"><b>سوق الدراجات النارية</b><span><button id="adm">لوحة التحكم</button> <button id="inst">تثبيت</button> <button id="out">خروج</button></span></div><input id="q" type="search" placeholder="ابحث عن دراجة..." aria-label="بحث">`;
-  app.innerHTML=`<p id="how"></p><div class="chips">${["الكل",...new Set(bikes.map(b=>b.type))].map(t=>`<button data-t="${t}" class="${t===brand?"on":""}">${t}</button>`).join("")}</div><div class="grid" id="list"></div>`;
-  $("q").value=q;$("q").oninput=()=>{q=$("q").value;list()};
-  $("adm").onclick=adminPanel;
-  $("out").onclick=()=>{keep(null);login()};
-  $("inst").onclick=()=>{if(installer){installer.prompt();installer=null}else $("how").textContent="من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»."};
-  app.querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>{brand=el.dataset.t;home()});
-  list();
+  tab = "home";
+  renderNav("home");
+  topEl.innerHTML = `
+    <div class="top-row">
+      <div class="brand" id="logo">سوق الدراجات</div>
+      <form class="search-wrap" id="sf">
+        <input id="q" type="search" placeholder="ابحث عن دراجة..." value="${q.replace(/"/g,'&quot;')}">
+        <button type="submit">بحث</button>
+      </form>
+      <button class="ghost" id="topAuth">${user ? 'خروج' : 'دخول'}</button>
+    </div>
+    <div class="tabs">
+      <button class="on">الدراجات</button>
+      <button id="tNew">جديدة</button>
+      <button id="tInstall">تثبيت</button>
+    </div>
+  `;
+  $("logo").onclick = () => { q=""; brand="الكل"; home(); };
+  $("sf").onsubmit = e => { e.preventDefault(); q = $("q").value; drawGrid(); };
+  $("q").oninput = () => { q = $("q").value; drawGrid(); };
+  $("topAuth").onclick = () => { if(user){ keepUser(null); home(); } else loginView(); };
+  $("tInstall").onclick = () => {
+    if(installer){ installer.prompt(); installer = null; }
+    else alert("من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».");
+  };
+
+  const brands = ["الكل", ...new Set(bikes.map(b => b.type))];
+  appEl.innerHTML = `
+    ${!user ? `<div class="banner"><div><b>تصفّح بحرية — وسجّل عند الشراء</b><small>افتح حسابك برقم الهاتف فقط عند الضغط على «اشتر الآن».</small></div><button id="bLogin">دخول / حساب</button></div>` : ""}
+    <div class="chips" id="chips">${brands.map(t => `<button data-t="${t}" class="${t===brand?'on':''}">${t}</button>`).join("")}</div>
+    <div class="grid" id="grid"></div>
+  `;
+  if($("bLogin")) $("bLogin").onclick = () => loginView();
+  $("chips").querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => { brand = btn.dataset.t; home(); };
+  });
+  drawGrid();
 }
 
-let io;
-function list(){
-  const r=bikes.filter(b=>(brand==="الكل"||b.type===brand)&&b.name.toLowerCase().includes(q.trim().toLowerCase()));
-  $("list").innerHTML=r.map(b=>`<article class="card" data-id="${b.id}" tabindex="0"><span class="ph">جارٍ التحميل...</span><div><b dir="auto">${b.name}</b><span>${cc(b)}</span><span class="tag">${STATE}</span><span class="price">${money(b.price)}</span><button class="main">اشتر الآن</button></div></article>`).join("")||"<p>لا توجد نتيجة.</p>";
-  io?.disconnect();
-  io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,b=bikes[el.dataset.id-1];
-    photos(b).then(p=>{if(!p.list.length){el.firstElementChild.textContent="لا توجد صورة";return}el.firstElementChild.outerHTML=`<img src="${p.list[0]}" alt="${b.name}">`}).catch(()=>{el.firstElementChild.textContent="تحقق من الإنترنت"})}),{rootMargin:"200px"});
-  document.querySelectorAll(".card").forEach(el=>{io.observe(el);el.onclick=()=>detail(bikes[el.dataset.id-1]);el.onkeydown=e=>{if(e.key==="Enter")el.click()}});
+function drawGrid(){
+  const list = bikes.filter(b =>
+    (brand === "الكل" || b.type === brand) &&
+    b.name.toLowerCase().includes(q.trim().toLowerCase())
+  );
+  $("grid").innerHTML = list.map(b => {
+    const imgs = twoPhotos(b.id);
+    return `
+      <article class="card" data-id="${b.id}">
+        <div class="thumb">
+          <img src="${imgs[0]}" alt="${b.name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
+          ${imgs.length > 1 ? `<span class="badge-2">صورتان</span>` : ""}
+        </div>
+        <div class="card-body">
+          ${priceHtml(b.price)}
+          <div class="title" dir="auto">${b.name}</div>
+          <div class="meta">${cc(b)} • ${STATE}</div>
+          <div class="buy-mini"><button type="button" data-buy="${b.id}">اشتر الآن</button></div>
+        </div>
+      </article>
+    `;
+  }).join("") || `<p>لا توجد نتائج.</p>`;
+
+  $("grid").querySelectorAll(".card").forEach(card => {
+    const b = bikes[Number(card.dataset.id) - 1];
+    card.onclick = () => detail(b);
+    card.querySelector("[data-buy]").onclick = e => {
+      e.stopPropagation();
+      startBuy(b);
+    };
+  });
 }
 
-function detail(b){
-  pay=null;scrollTo(0,0);
-  top_.innerHTML='<div class="bar"><button id="back">رجوع</button><b>تفاصيل الدراجة</b></div>';
-  app.innerHTML=`<div class="narrow"><div id="gal"><span class="ph">جارٍ التحميل...</span></div><div class="box"><h2 dir="auto">${b.name}</h2><div class="price">${money(b.price)}</div><dl><dt>الماركة</dt><dd>${b.type}</dd><dt>المحرك</dt><dd>${cc(b)}</dd><dt>الحالة</dt><dd>${STATE}</dd><dt>الدفع</dt><dd>بنكيلي أو السداد</dd></dl></div><div id="buy"><button class="main" id="go">اشتر الآن</button></div></div>`;
-  $("back").onclick=home;$("go").onclick=()=>checkout(b);
-  const g=$("gal");
-  photos(b).then(p=>{
-    if(!p.list.length){g.innerHTML='<span class="ph">الصور قريباً</span>';return}
-    const imgs=p.list.slice(0,3);
-    g.innerHTML=`<img class="big" id="big" src="${imgs[0]}" alt="${b.name}">`+`<div class="thumbs">${imgs.map((x,i)=>`<img src="${x}" alt="صورة ${i+1}">`).join("")}</div>`+(p.own?"":(p.source?`<small>صورة توضيحية للطراز. <a href="${p.source}" target="_blank" rel="noopener">المصدر</a></small>`:""));
-    g.querySelectorAll(".thumbs img").forEach(t=>t.onclick=()=>$("big").src=t.src);
-  }).catch(()=>{g.innerHTML='<span class="ph">تحقق من الإنترنت</span>'});
+function startBuy(b){
+  if(!user){
+    pendingBike = b;
+    loginView("سجّل دخولك أو افتح حساباً لإتمام طلب شراء " + b.name);
+    return;
+  }
+  detail(b, true);
+}
+
+function detail(b, openCheckout = false){
+  scrollTo(0,0);
+  renderNav("home");
+  const imgs = twoPhotos(b.id);
+  topEl.innerHTML = `<div class="top-row"><button class="ghost" id="back">رجوع</button><b>${b.name}</b></div>`;
+  $("back").onclick = home;
+
+  appEl.innerHTML = `
+    <div class="narrow box">
+      <div class="big-wrap"><img id="big" src="${imgs[0]}" alt="${b.name}" onerror="this.src='${FALLBACK_IMG}'"></div>
+      ${imgs.length > 1 ? `
+        <div class="two-shots" id="thumbs">
+          <img src="${imgs[0]}" class="on" alt="الجهة 1" onerror="this.src='${FALLBACK_IMG}'">
+          <img src="${imgs[1]}" alt="الجهة 2" onerror="this.src='${FALLBACK_IMG}'">
+        </div>
+        <p class="hint">صورتان متطابقتان للون نفس الدراجة.</p>
+      ` : `<p class="hint">يمكنك إضافة صورتين متطابقتي اللون من لوحة التحكم.</p>`}
+      <div style="margin-top:10px">${priceHtml(b.price)}</div>
+      <dl>
+        <dt>الماركة</dt><dd>${b.type}</dd>
+        <dt>المحرك</dt><dd>${cc(b)}</dd>
+        <dt>الحالة</dt><dd>${STATE}</dd>
+        <dt>الدفع</dt><dd>بنكيلي أو السداد</dd>
+      </dl>
+      <button class="main" id="goBuy">اشتر الآن</button>
+      <div id="checkoutBox"></div>
+    </div>
+  `;
+
+  if($("thumbs")){
+    const ts = [...$("thumbs").querySelectorAll("img")];
+    ts.forEach((img, idx) => {
+      img.onclick = () => {
+        $("big").src = imgs[idx];
+        ts.forEach(x => x.classList.remove("on"));
+        img.classList.add("on");
+      };
+    });
+  }
+  $("goBuy").onclick = () => startBuy(b);
+  if(openCheckout && user) renderCheckout(b);
+}
+
+function renderCheckout(b){
+  let pay = "بنكيلي";
+  const box = $("checkoutBox");
+  const draw = () => {
+    box.innerHTML = `
+      <div class="box">
+        <b>اختر طريقة الدفع</b>
+        <div class="chips" style="margin-top:8px">
+          ${Object.keys(MERCHANT).map(p => `<button type="button" data-p="${p}" class="${p===pay?'on':''}">${p}</button>`).join("")}
+        </div>
+        <dl>
+          <dt>رمز التاجر</dt><dd>${MERCHANT[pay]}</dd>
+          <dt>المبلغ</dt><dd>${b.price ? Number(b.price).toLocaleString("en-US")+" أوقية" : "السعر عند الطلب"}</dd>
+        </dl>
+        <form id="of">
+          <label>الاسم<input name="name" required maxlength="80"></label>
+          <label>رقم الهاتف<input name="phone" type="tel" required value="${user.phone || ''}"></label>
+          <label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label>
+          <button class="main">إرسال الطلب</button>
+          <p class="hint" id="omsg"></p>
+        </form>
+      </div>
+    `;
+    box.querySelectorAll("[data-p]").forEach(btn => btn.onclick = () => { pay = btn.dataset.p; draw(); });
+    $("of").onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target.elements, msg = $("omsg"), btn = e.target.querySelector("button");
+      btn.disabled = true; msg.textContent = "جارٍ الإرسال...";
+      try{
+        const file = f.shot.files[0];
+        const bmp = await createImageBitmap(file);
+        const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement("canvas");
+        c.width = bmp.width * k; c.height = bmp.height * k;
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        const shot = c.toDataURL("image/jpeg", .8).split(",")[1];
+        const r = await fetch("/api/order", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ token:user.token, bike:b.name, price:b.price, pay, name:f.name.value, phone:f.phone.value, shot })
+        });
+        if(r.status === 401){ keepUser(null); msg.textContent = "انتهت الجلسة، سجّل الدخول مجدداً."; btn.disabled = false; return; }
+        if(!r.ok) throw 0;
+        msg.textContent = "وصل طلبك بنجاح.";
+      }catch{
+        btn.disabled = false;
+        msg.textContent = "تعذر إرسال الطلب، حاول مرة أخرى.";
+      }
+    };
+  };
+  draw();
+}
+
+function loginView(note = ""){
+  scrollTo(0,0);
+  renderNav("account");
+  topEl.innerHTML = `<div class="top-row"><button class="ghost" id="back">رجوع</button><b>تسجيل الدخول</b></div>`;
+  $("back").onclick = () => { pendingBike = null; home(); };
+  appEl.innerHTML = `
+    <div class="box narrow">
+      <h2>مرحباً بك</h2>
+      <p class="hint">${note || "أدخل رقم هاتفك وكلمة السر. إذا لم يكن لديك حساب يُفتح تلقائياً."}</p>
+      <form id="af">
+        <label>رقم الهاتف<input name="phone" type="tel" required autocomplete="username"></label>
+        <label>كلمة السر (6 أحرف أو أكثر)<input name="password" type="password" minlength="6" required autocomplete="current-password"></label>
+        <button class="main">دخول</button>
+        <p class="hint" id="amsg"></p>
+      </form>
+    </div>
+  `;
+  $("af").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target.elements, msg = $("amsg");
+    const body = { phone: digits(f.phone.value), password: f.password.value };
+    const call = mode => fetch("/api/auth",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...body, mode}) });
+    msg.textContent = "لحظة...";
+    try{
+      let r = await call("login");
+      if(r.status === 401){ r = await call("register"); if(r.status === 409){ msg.textContent = "كلمة السر خطأ."; return; } }
+      const j = await r.json();
+      if(!r.ok){ msg.textContent = j.error || "تعذر الدخول"; return; }
+      keepUser(j);
+      const b = pendingBike; pendingBike = null;
+      if(b) detail(b, true); else home();
+    }catch{ msg.textContent = "تعذر الاتصال بالخادم."; }
+  };
+}
+
+function accountView(){
+  renderNav("account");
+  topEl.innerHTML = `<div class="top-row"><button class="ghost" id="back">رجوع</button><b>حسابي</b></div>`;
+  $("back").onclick = home;
+  appEl.innerHTML = `
+    <div class="box narrow">
+      <b>رقم الحساب:</b> ${user.phone}
+      <button class="main" id="outBtn" style="background:#1b1d21">تسجيل الخروج</button>
+    </div>
+  `;
+  $("outBtn").onclick = () => { keepUser(null); home(); };
 }
 
 function adminPanel(){
   scrollTo(0,0);
-  top_.innerHTML='<div class="bar"><button id="back">رجوع</button><b>لوحة التحكم</b></div>';
-  const curId=bikes[0].id;
-  app.innerHTML=`<div class="box narrow"><h2>تعديل السعر والصور (3 جهات)</h2><form id="admForm"><label>مفتاح الأدمن السري<input name="secret" type="password" required value="${adminKey}"></label><label>الدراجة<select name="bikeId">${bikes.map(b=>`<option value="${b.id}">${b.id} - ${b.name}</option>`).join("")}</select></label><label>السعر بالأوقية (0 = عند الطلب)<input name="price" type="number" min="0" step="1" required></label><label>رابط الصورة 1 (الواجهة)<input name="p1" type="url" placeholder="https://..."></label><label>رابط الصورة 2 (الجانب)<input name="p2" type="url" placeholder="https://..."></label><label>رابط الصورة 3 (الخلف/تفاصيل)<input name="p3" type="url" placeholder="https://..."></label><button class="main">حفظ في الخادم</button><p id="msg" role="status"></p></form></div>`;
-  $("back").onclick=home;
-  const f=$("admForm");
-  const fill=id=>{
-    const p=catalog.photos[id]||[];
-    f.price.value=catalog.prices[id]??bikes[id-1].price??0;
-    f.p1.value=p[0]||"";f.p2.value=p[1]||"";f.p3.value=p[2]||"";
+  renderNav("admin");
+  topEl.innerHTML = `<div class="top-row"><button class="ghost" id="back">رجوع</button><b>لوحة التحكم</b></div>`;
+  $("back").onclick = home;
+  appEl.innerHTML = `
+    <div class="box narrow">
+      <h2>التحكم بالأسعار وصورتَي الدراجة</h2>
+      <form id="adm">
+        <label>مفتاح الأدمن السري (ADMIN_SECRET)<input name="secret" type="password" required value="${adminKey}"></label>
+        <label>الدراجة<select name="bikeId">${bikes.map(b=>`<option value="${b.id}">${b.id} - ${b.name}</option>`).join("")}</select></label>
+        <label>السعر بالأوقية (0 = عند الطلب)<input name="price" type="number" min="0" step="1" required></label>
+        <label>رابط الصورة 1 (نفس اللون)<input name="p1" type="url" placeholder="https://..."></label>
+        <label>رابط الصورة 2 (نفس اللون - جهة أخرى)<input name="p2" type="url" placeholder="https://..."></label>
+        <button class="main">حفظ في الخادم</button>
+        <p class="hint" id="admsg"></p>
+      </form>
+    </div>
+  `;
+  const f = $("adm");
+  const fill = id => {
+    const p = catalog.photos[id] || [];
+    f.price.value = catalog.prices[id] ?? bikes[id-1].price ?? 0;
+    f.p1.value = p[0] || "";
+    f.p2.value = p[1] || "";
   };
-  fill(curId);
-  f.bikeId.onchange=()=>fill(Number(f.bikeId.value));
-  f.onsubmit=async e=>{
+  fill(1);
+  f.bikeId.onchange = () => fill(Number(f.bikeId.value));
+  f.onsubmit = async e => {
     e.preventDefault();
-    const id=Number(f.bikeId.value);
-    adminKey=f.secret.value.trim();
-    try{localStorage.setItem("adminKey",adminKey)}catch{}
-    catalog.prices[id]=Number(f.price.value)||0;
-    catalog.photos[id]=[f.p1.value.trim(),f.p2.value.trim(),f.p3.value.trim()].filter(Boolean);
-    bikes[id-1].price=catalog.prices[id];
-    delete cache[id];
-    $("msg").textContent="جارٍ الحفظ...";
+    const id = Number(f.bikeId.value);
+    adminKey = f.secret.value.trim();
+    try{ localStorage.setItem("adminKey", adminKey); }catch{}
+    const photos = [f.p1.value.trim(), f.p2.value.trim()].filter(Boolean).slice(0,2);
+    catalog.prices[id] = Number(f.price.value) || 0;
+    catalog.photos[id] = photos;
+    bikes[id-1].price = catalog.prices[id];
+    $("admsg").textContent = "جارٍ الحفظ...";
     try{
-      const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":adminKey},body:JSON.stringify({prices:catalog.prices,photos:catalog.photos,token:user?.token})});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok){$("msg").textContent=j.error||"فشل الحفظ";return}
-      $("msg").textContent="تم الحفظ وتحديث الدراجة بنجاح.";
-    }catch{$("msg").textContent="تعذر الاتصال بالخادم."}
+      const r = await fetch("/api/admin",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","x-admin-key":adminKey},
+        body:JSON.stringify({ prices:catalog.prices, photos:catalog.photos, token:user?.token })
+      });
+      const j = await r.json().catch(()=>({}));
+      if(!r.ok){ $("admsg").textContent = j.error || "فشل الحفظ"; return; }
+      $("admsg").textContent = "تم الحفظ بنجاح (السعر بالأوقية + صورتان).";
+    }catch{ $("admsg").textContent = "تعذر الاتصال بالخادم."; }
   };
-}
-
-function checkout(b){
-  const box=$("buy");
-  box.innerHTML=`<div class="box"><b>اختر طريقة الدفع</b><p>${Object.keys(MERCHANT).map(p=>`<button data-p="${p}" class="${p===pay?"on":""}">${p}</button>`).join(" ")}</p>
-  ${pay?`<dl><dt>رمز التاجر</dt><dd>${MERCHANT[pay]}</dd><dt>المبلغ</dt><dd>${money(b.price)}</dd></dl><form id="f"><label>الاسم<input name="name" required maxlength="80"></label><label>رقم الهاتف<input name="phone" type="tel" required maxlength="20" value="${user.phone}"></label><label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label><button class="main">موافق، أرسل الطلب</button><p id="msg" role="status"></p></form>`:""}</div>`;
-  box.querySelectorAll("[data-p]").forEach(el=>el.onclick=()=>{pay=el.dataset.p;checkout(b)});
-  if(pay)$("f").onsubmit=e=>{e.preventDefault();send(e.target,b)};
-}
-
-async function shrink(file){
-  const i=await createImageBitmap(file),k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");
-  c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);
-  return c.toDataURL("image/jpeg",.8).split(",")[1];
-}
-
-async function send(f,b){
-  const msg=$("msg"),btn=f.querySelector("button");
-  btn.disabled=true;msg.textContent="جارٍ الإرسال...";
-  try{
-    const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user.token,bike:b.name,price:b.price,pay,name:f.elements.name.value,phone:f.elements.phone.value,shot:await shrink(f.elements.shot.files[0])})});
-    if(r.status===401){keep(null);msg.textContent="انتهت الجلسة، سجّل الدخول من جديد.";btn.disabled=false;return}
-    if(!r.ok)throw 0;
-    msg.textContent="وصل طلبك. سنتحقق من التحويل ونتصل بك.";
-  }catch{btn.disabled=false;msg.textContent="لم يُرسل الطلب. حاول مرة أخرى."}
 }
 
 syncCatalog().finally(home);
