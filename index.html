@@ -6,14 +6,14 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#e11d2a">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<title>سوق الدراجات</title>
+<title>موتو شنقيط</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#181a1f;font:14px/1.6 Cairo,Tahoma,sans-serif;padding-bottom:76px;overflow-x:hidden}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px}
 .bar{max-width:1040px;margin:auto;display:flex;gap:8px;align-items:center}
-.brand{font-weight:800;font-size:16px;color:#e11d2a;white-space:nowrap}
+.brand{font-weight:800;font-size:18px;color:#e11d2a;white-space:nowrap}
 .search{flex:1;min-width:0}
 input,select,button{font-family:inherit}
 input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
@@ -23,7 +23,7 @@ main{max-width:1040px;margin:auto;padding:10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.pic{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fafafa}
+.pic{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:#fff}
 .pic img{width:100%;height:100%;object-fit:contain}
 .noimg{color:#9ca3af;font-weight:700}
 .body{padding:9px;display:flex;flex-direction:column;flex:1;gap:3px}
@@ -32,10 +32,6 @@ main{max-width:1040px;margin:auto;padding:10px}
 .main{width:100%;border:0;background:#e11d2a;color:#fff;font-weight:800;border-radius:10px;padding:11px;margin-top:10px}
 .body .main{margin-top:auto}
 .box{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px;max-width:640px;margin:0 auto 12px}
-.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}
-.gallery figure{flex:0 0 100%;margin:0;scroll-snap-align:center;text-align:center}
-.views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.views button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:6px}
 table{width:100%;border-collapse:collapse}
 td{padding:9px 4px;border-bottom:1px solid #eee}
 td:first-child{color:#6b7280;width:45%}
@@ -50,10 +46,10 @@ label{display:block;margin-top:8px;font-weight:700}
 <main id="app"></main>
 <nav class="bottom" id="nav"></nav>
 <script>
+const SHOP="موتو شنقيط";
 const PRICE=50000;
 const BANKILY_CODE="000000"; // ضع رمز التاجر الحقيقي
 const STATUSES=["محجوز","جاهز","مُسلَّم ومدفوع بالكامل"];
-const VIEWS=[["right","اليمين"],["left","اليسار"],["front","الأمام"],["back","الخلف"]];
 const FIELDS=[["brand","الماركة"],["engine","المحرك"],["power","القوة"],["speed","السرعة القصوى"],["start","التشغيل"],["cooling","التبريد"],["brake","الفرامل"],["weight","الوزن"]];
 
 // الاسم|الماركة|سم³|حصان|سرعة|أسطوانات|فرامل|تبريد|تشغيل|وزن
@@ -80,7 +76,6 @@ id:i+1,name,brand,cc,brake,cooling,start,fuel:"إيسانس",
 power:"حوالي "+hp+" حصان",speed:"حوالي "+sp+" كم/س",weight:"حوالي "+kg+" كجم",
 engine:(name==="Yamaha DT 125"||name==="Peugeot 103"?"شوطان":"4 أشواط")+"، عدد الأسطوانات: "+cy}));
 
-// السعر ثابت 50,000 وكل الدراجات جديدة
 const fix=list=>list.map(b=>{
 const d=DEFAULTS.find(x=>x.name===b.name)||{};
 const own=Object.fromEntries(Object.entries(b).filter(([k,v])=>v!==""&&v!=null));
@@ -92,9 +87,15 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>Number(n).toLocaleString("en-US")+" MRU";
 const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
-const src=(b,v)=>(b.photos&&b.photos[v])||(v==="right"&&b.photo)||`/images/${b.id}-${v}.jpg`;
-const pic=(b,v)=>`<div class="pic"><img src="${esc(src(b,v))}" alt="${esc(b.name)}" loading="lazy" onerror="noImg(this)"></div>`;
-function noImg(i){i.outerHTML='<span class="noimg">📷 الصورة قريباً</span>';}
+
+// صورة واحدة لكل دراجة، ويقبل عدة أنواع
+const EXT=["jpg","png","jpeg","JPG","PNG","JPEG"];
+const pic=b=>`<div class="pic"><img src="/${Number(b.id)}.jpg" data-id="" data-n="${Number(b.id)}" data-e="0" alt="${esc(b.name)}" onerror="nextImg(this)"></div>`;
+function nextImg(i){
+const e=Number(i.dataset.e)+1;
+if(e<EXT.length){i.dataset.e=e;i.src="/"+i.dataset.n+"."+EXT[e];}
+else i.outerHTML='<span class="noimg">📷 الصورة قريباً</span>';
+}
 
 try{user=JSON.parse(localStorage.getItem("moto_user_v1"));adminKey=localStorage.getItem("adminKey")||"";
 const b=JSON.parse(localStorage.getItem("moto_bikes_v3"));if(b&&b.length)bikes=fix(b);
@@ -126,32 +127,29 @@ $("n3").onclick=()=>user?account():login();
 
 function home(){
 nav();pending=null;scrollTo(0,0);
-$("top").innerHTML=`<div class="bar"><div class="brand">سوق الدراجات</div><div class="search"><input id="q" type="search" placeholder="ابحث..." value="${esc(q)}"></div></div>`;
+$("top").innerHTML=`<div class="bar"><div class="brand">${SHOP}</div><div class="search"><input id="q" type="search" placeholder="ابحث..." value="${esc(q)}"></div></div>`;
 $("q").oninput=e=>{q=e.target.value;grid();};
 $("app").innerHTML='<div class="grid" id="grid"></div>';
 grid();
 }
 function grid(){
 const list=bikes.filter(b=>b.name.toLowerCase().includes(q.trim().toLowerCase()));
-$("grid").innerHTML=list.map(b=>`<article class="card" data-id="${b.id}">${pic(b,"right")}<div class="body">
+$("grid").innerHTML=list.map(b=>`<article class="card" data-bike="${b.id}">${pic(b)}<div class="body">
 <b>${esc(b.name)}</b><div class="price">${money(PRICE)}</div>
 <div class="meta">جديدة • ${esc(b.fuel)} • ${esc(b.cc)} سم³</div>
 <button class="main">عرض التفاصيل</button></div></article>`).join("")||"<p>لا توجد نتائج.</p>";
-document.querySelectorAll("[data-id]").forEach(c=>c.onclick=()=>detail(bikes.find(b=>b.id==c.dataset.id)));
+document.querySelectorAll("[data-bike]").forEach(c=>c.onclick=()=>detail(bikes.find(b=>b.id==c.dataset.bike)));
 }
 
 function detail(b){
 if(!history.state)history.pushState({v:1},"");
 nav();page(b.name);
 const rows=[["الحالة","جديد"],["الوقود",b.fuel],["سعة المحرك",b.cc?b.cc+" سم³":""],...FIELDS.map(([k,l])=>[l,b[k]]),["السعر",money(PRICE)],["الدفع الآن",money(PRICE/2)],["عند الاستلام",money(PRICE/2)]];
-$("app").innerHTML=`<div class="box">
-<div class="gallery">${VIEWS.map(([v,l])=>`<figure id="v-${v}">${pic(b,v)}<figcaption>${l}</figcaption></figure>`).join("")}</div>
-<div class="views">${VIEWS.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</div>
+$("app").innerHTML=`<div class="box">${pic(b)}
 <div class="price">${money(PRICE)}</div>
 <button class="main" id="buy">اشتري الآن عبر بنكيلي</button>
 <div id="pay"></div>
 <table>${rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
-document.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>$("v-"+x.dataset.v).scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}));
 $("buy").onclick=()=>pay(b);
 }
 
