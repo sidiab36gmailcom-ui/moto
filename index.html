@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#e11d2a">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>سوق الدراجات</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6f8;color:#181a1f;font:14px/1.6 Cairo,Tahoma,sans-serif;padding-bottom:76px;overflow-x:hidden}
@@ -17,12 +17,9 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .search{flex:1;min-width:0}
 input,select,button{font-family:inherit}
 input,select{width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
-button{cursor:pointer}
-.ghost{border:1px solid #e5e7eb;background:#fff;color:#181a1f;border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
+button{cursor:pointer;color:#181a1f}
+.ghost{border:1px solid #e5e7eb;background:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
 main{max-width:1040px;margin:auto;padding:10px}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.cats button{flex:none}
-.cats .on{background:#181a1f;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
@@ -53,45 +50,54 @@ label{display:block;margin-top:8px;font-weight:700}
 <main id="app"></main>
 <nav class="bottom" id="nav"></nav>
 <script>
+const PRICE=50000;
 const BANKILY_CODE="000000"; // ضع رمز التاجر الحقيقي
 const STATUSES=["محجوز","جاهز","مُسلَّم ومدفوع بالكامل"];
-const CATS=["اقتصادية","سكوتر","متوسطة","غالية"];
 const VIEWS=[["right","اليمين"],["left","اليسار"],["front","الأمام"],["back","الخلف"]];
-const FIELDS=[["state","الحالة"],["brand","العلامة التجارية"],["origin","بلد الصنع"],["engine","المحرك"],["power","القوة القصوى"],["torque","عزم الدوران"],["speed","السرعة القصوى"],["start","التشغيل"],["cooling","التبريد"],["brake","الفرامل"],["suspension","التعليق"],["weight","الوزن"],["size","الحجم"]];
+const FIELDS=[["brand","الماركة"],["engine","المحرك"],["power","القوة"],["speed","السرعة القصوى"],["start","التشغيل"],["cooling","التبريد"],["brake","الفرامل"],["weight","الوزن"]];
 
-// [الرقم، الاسم، الفئة، سم³، الفرامل، التبريد، التشغيل، الوزن]
-const A="تبريد هواء",W="تبريد سائل",O="تبريد هواء/زيت",E="كهربائي",K="كهربائي + ركل",D="أسطواني",F="قرص أمامي",T="قرص أمامي وخلفي",M="أقراص مزدوجة",DD="أسطواني أمامي وخلفي";
+// الاسم|الماركة|سم³|حصان|سرعة|أسطوانات|فرامل|تبريد|تشغيل|وزن
+const A="هواء",W="سائل",O="هواء وزيت",E="كهربائي",K="كهربائي + ركل",D="أسطواني",F="قرص أمامي",T="قرص أمامي وخلفي",M="أقراص مزدوجة";
 const ROWS=[
-[1,"TVS HLX 100",0,100,DD,A,K,109],[2,"TVS HLX 125",0,125,DD,A,K,112],[3,"TVS HLX 150",0,150,"قرص أمامي + أسطواني خلفي",A,K,122],
-[4,"Bajaj Boxer 100",0,100,D,A,"ركل",108],[5,"Bajaj Boxer 150",0,150,D,A,K,123],[6,"Honda Ace 125",0,125,D,A,K,113],
-[7,"Honda CG 125",0,125,D,A,K,117],[8,"Haojue 125",0,125,F,A,K,118],[9,"Lifan 125",0,125,D,A,K,115],
-[10,"Yamaha Crux",0,106,D,A,K,109],[11,"Yamaha YBR 125",0,125,F,A,K,126],[12,"Docker C50",0,50,D,A,K,85],
-[13,"Docker C100",0,100,D,A,K,96],[14,"Peugeot 103",0,50,D,A,"دواسة / ركل",52],[15,"Jakarta (جاكرتا)",0,125,F,A,K,116],
-[16,"Kymco Agility 125",1,125,F,A,E,119],[17,"SYM Symphony",1,125,T,A,E,124],[18,"Honda PCX 125",1,125,F,W,E,130],
-[19,"Honda SH 150",1,150,T,W,E,134],[20,"Yamaha NMAX 155",1,155,T,W,E,131],[21,"Yamaha XMAX 300",1,300,T,W,E,179],
-[22,"Yamaha TMAX",1,560,M,W,E,218],[23,"Vespa Primavera",1,150,F,A,E,130],
-[24,"Bajaj Pulsar 150",2,150,F,A,K,144],[25,"Bajaj Pulsar NS200",2,200,T,W,E,155],[26,"TVS Apache RTR 160",2,160,F,A,K,139],
-[27,"Benelli 180S",2,180,T,W,E,145],[28,"Honda XR 150L",2,150,F,A,K,129],[29,"Yamaha DT 125",2,125,F,W,K,122],
-[30,"Royal Enfield Classic 350",2,350,T,O,E,195],[31,"Royal Enfield Himalayan",2,411,T,O,E,199],[32,"Yamaha MT-03",2,321,T,W,E,168],
-[33,"Benelli TRK 502X",2,500,M,W,E,235],
-[34,"CFMoto 650 MT",3,650,M,W,E,218],[35,"Yamaha MT-07",3,689,M,W,E,184],[36,"Kawasaki Z900",3,948,M,W,E,212],
-[37,"Yamaha R1",3,1000,M,W,E,201],[38,"Honda X-ADV",3,750,M,W,E,236],[39,"Honda Africa Twin",3,1100,M,W,E,226],
-[40,"Honda Gold Wing",3,1800,M,W,E,365]
+["TVS HLX 100","TVS",100,7,90,1,D,A,K,109],["TVS HLX 125","TVS",125,10,95,1,D,A,K,112],["TVS HLX 150","TVS",150,12,105,1,F,A,K,122],
+["Bajaj Boxer 100","Bajaj",100,8,90,1,D,A,"ركل",108],["Bajaj Boxer 150","Bajaj",150,12,105,1,D,A,K,123],["Honda Ace 125","Honda",125,10,95,1,D,A,K,113],
+["Honda CG 125","Honda",125,11,95,1,D,A,K,117],["Haojue 125","Haojue",125,11,95,1,F,A,K,118],["Lifan 125","Lifan",125,10,90,1,D,A,K,115],
+["Yamaha Crux","Yamaha",106,7,90,1,D,A,K,109],["Yamaha YBR 125","Yamaha",125,10,100,1,F,A,K,126],["Docker C50","Docker",50,3,60,1,D,A,K,85],
+["Docker C100","Docker",100,7,85,1,D,A,K,96],["Peugeot 103","Peugeot",50,2,45,1,D,A,"دواسة",52],["Jakarta (جاكرتا)","Jakarta",125,9,90,1,F,A,K,116],
+["Kymco Agility 125","Kymco",125,9,90,1,F,A,E,119],["SYM Symphony","SYM",125,10,95,1,T,A,E,124],["Honda PCX 125","Honda",125,12,100,1,F,W,E,130],
+["Honda SH 150","Honda",150,16,115,1,T,W,E,134],["Yamaha NMAX 155","Yamaha",155,15,115,1,T,W,E,131],["Yamaha XMAX 300","Yamaha",300,28,135,1,T,W,E,179],
+["Yamaha TMAX","Yamaha",560,47,160,2,M,W,E,218],["Vespa Primavera","Vespa",150,12,95,1,F,A,E,130],
+["Bajaj Pulsar 150","Bajaj",150,14,110,1,F,A,K,144],["Bajaj Pulsar NS200","Bajaj",200,24,135,1,T,W,E,155],["TVS Apache RTR 160","TVS",160,16,115,1,F,A,K,139],
+["Benelli 180S","Benelli",180,18,120,1,T,W,E,145],["Honda XR 150L","Honda",150,12,100,1,F,A,K,129],["Yamaha DT 125","Yamaha",125,15,110,1,F,W,K,122],
+["Royal Enfield Classic 350","Royal Enfield",350,20,115,1,T,O,E,195],["Royal Enfield Himalayan","Royal Enfield",411,24,125,1,T,O,E,199],
+["Yamaha MT-03","Yamaha",321,42,170,2,T,W,E,168],["Benelli TRK 502X","Benelli",500,47,160,2,M,W,E,235],
+["CFMoto 650 MT","CFMoto",650,67,180,2,M,W,E,218],["Yamaha MT-07","Yamaha",689,73,210,2,M,W,E,184],["Kawasaki Z900","Kawasaki",948,125,240,4,M,W,E,212],
+["Yamaha R1","Yamaha",1000,200,299,4,M,W,E,201],["Honda X-ADV","Honda",750,58,170,2,M,W,E,236],["Honda Africa Twin","Honda",1100,100,200,2,M,W,E,226],
+["Honda Gold Wing","Honda",1800,125,180,6,M,W,E,365]
 ];
-let bikes=ROWS.map(r=>({id:r[0],name:r[1],cat:CATS[r[2]],cc:r[3],brake:r[4],cooling:r[5],start:r[6],weight:r[7]+" كجم",fuel:"إيسانس",state:"جديد",price:0,photo:""}));
-let orders=[],user=null,q="",cat="الكل",adminKey="",pending=null;
+const DEFAULTS=ROWS.map(([name,brand,cc,hp,sp,cy,brake,cooling,start,kg],i)=>({
+id:i+1,name,brand,cc,brake,cooling,start,fuel:"إيسانس",
+power:"حوالي "+hp+" حصان",speed:"حوالي "+sp+" كم/س",weight:"حوالي "+kg+" كجم",
+engine:(name==="Yamaha DT 125"||name==="Peugeot 103"?"شوطان":"4 أشواط")+"، عدد الأسطوانات: "+cy}));
 
+// السعر ثابت 50,000 وكل الدراجات جديدة
+const fix=list=>list.map(b=>{
+const d=DEFAULTS.find(x=>x.name===b.name)||{};
+const own=Object.fromEntries(Object.entries(b).filter(([k,v])=>v!==""&&v!=null));
+return {...d,...own,price:PRICE,state:"جديد"};
+});
+
+let bikes=fix(DEFAULTS),orders=[],user=null,q="",adminKey="",pending=null;
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>Number(n).toLocaleString("en-US")+" MRU";
-const priceText=b=>Number(b.price)>0?money(b.price):"السعر عند الطلب";
 const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
 const src=(b,v)=>(b.photos&&b.photos[v])||(v==="right"&&b.photo)||`/images/${b.id}-${v}.jpg`;
 const pic=(b,v)=>`<div class="pic"><img src="${esc(src(b,v))}" alt="${esc(b.name)}" loading="lazy" onerror="noImg(this)"></div>`;
 function noImg(i){i.outerHTML='<span class="noimg">📷 الصورة قريباً</span>';}
 
 try{user=JSON.parse(localStorage.getItem("moto_user_v1"));adminKey=localStorage.getItem("adminKey")||"";
-const b=JSON.parse(localStorage.getItem("moto_bikes_v3"));if(b&&b.length)bikes=b;
+const b=JSON.parse(localStorage.getItem("moto_bikes_v3"));if(b&&b.length)bikes=fix(b);
 orders=JSON.parse(localStorage.getItem("moto_orders_v3"))||[];}catch{}
 function store(k,v){try{localStorage.setItem(k,v)}catch{}}
 function keepUser(u){user=u;store("moto_user_v1",JSON.stringify(u));}
@@ -100,7 +106,7 @@ function persist(){store("moto_bikes_v3",JSON.stringify(bikes));store("moto_orde
 async function sync(){try{
 const r=await fetch("/api/admin",adminKey?{headers:{"x-admin-key":adminKey}}:{});
 if(!r.ok)return;const j=await r.json();
-if(j.bikes&&j.bikes.length)bikes=j.bikes;if(j.orders)orders=j.orders;persist();}catch{}}
+if(j.bikes&&j.bikes.length)bikes=fix(j.bikes);if(j.orders)orders=j.orders;persist();}catch{}}
 async function save(){persist();if(!adminKey)return false;try{
 const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json","x-admin-key":adminKey},body:JSON.stringify({bikes,orders})});
 return r.ok;}catch{return false;}}
@@ -113,24 +119,23 @@ $("back").onclick=()=>history.state?history.back():home();
 onpopstate=()=>home();
 function nav(){
 $("nav").innerHTML=`<button id="n1">السوق</button><button id="n2">لوحة التحكم</button><button id="n3">${user?esc(user.phone):"دخول"}</button>`;
-$("n1").onclick=()=>{cat="الكل";q="";home();};
+$("n1").onclick=()=>{q="";home();};
 $("n2").onclick=()=>adminKey?admin():adminLogin();
 $("n3").onclick=()=>user?account():login();
 }
 
 function home(){
-nav();pending=null;
+nav();pending=null;scrollTo(0,0);
 $("top").innerHTML=`<div class="bar"><div class="brand">سوق الدراجات</div><div class="search"><input id="q" type="search" placeholder="ابحث..." value="${esc(q)}"></div></div>`;
 $("q").oninput=e=>{q=e.target.value;grid();};
-$("app").innerHTML=`<div class="cats">${["الكل",...CATS].map(c=>`<button class="ghost ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}</div><div class="grid" id="grid"></div>`;
-document.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{cat=x.dataset.c;home();});
+$("app").innerHTML='<div class="grid" id="grid"></div>';
 grid();
 }
 function grid(){
-const list=bikes.filter(b=>(cat==="الكل"||b.cat===cat)&&b.name.toLowerCase().includes(q.trim().toLowerCase()));
+const list=bikes.filter(b=>b.name.toLowerCase().includes(q.trim().toLowerCase()));
 $("grid").innerHTML=list.map(b=>`<article class="card" data-id="${b.id}">${pic(b,"right")}<div class="body">
-<b>${esc(b.name)}</b><div class="price">${priceText(b)}</div>
-<div class="meta">${esc(b.cat)} • ${esc(b.fuel)} • ${b.cc} سم³</div>
+<b>${esc(b.name)}</b><div class="price">${money(PRICE)}</div>
+<div class="meta">جديدة • ${esc(b.fuel)} • ${esc(b.cc)} سم³</div>
 <button class="main">عرض التفاصيل</button></div></article>`).join("")||"<p>لا توجد نتائج.</p>";
 document.querySelectorAll("[data-id]").forEach(c=>c.onclick=()=>detail(bikes.find(b=>b.id==c.dataset.id)));
 }
@@ -138,28 +143,27 @@ document.querySelectorAll("[data-id]").forEach(c=>c.onclick=()=>detail(bikes.fin
 function detail(b){
 if(!history.state)history.pushState({v:1},"");
 nav();page(b.name);
-const total=Number(b.price)||0,half=Math.round(total/2);
-const rows=[["النوع",b.cat],["الوقود",b.fuel],["سعة المحرك",b.cc?b.cc+" سم³":""],...FIELDS.map(([k,l])=>[l,b[k]])];
-if(total)rows.push(["السعر الكامل",money(total)],["50% الآن",money(half)],["50% عند الاستلام",money(total-half)]);
+const rows=[["الحالة","جديد"],["الوقود",b.fuel],["سعة المحرك",b.cc?b.cc+" سم³":""],...FIELDS.map(([k,l])=>[l,b[k]]),["السعر",money(PRICE)],["الدفع الآن",money(PRICE/2)],["عند الاستلام",money(PRICE/2)]];
 $("app").innerHTML=`<div class="box">
 <div class="gallery">${VIEWS.map(([v,l])=>`<figure id="v-${v}">${pic(b,v)}<figcaption>${l}</figcaption></figure>`).join("")}</div>
 <div class="views">${VIEWS.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join("")}</div>
-<div class="price">${priceText(b)}</div>
-<table>${rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
-<button class="main" id="buy" ${total?"":"disabled"}>${total?"اشتري الآن":"السعر غير محدد بعد"}</button>
-<div id="pay"></div></div>`;
+<div class="price">${money(PRICE)}</div>
+<button class="main" id="buy">اشتري الآن عبر بنكيلي</button>
+<div id="pay"></div>
+<table>${rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
 document.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>$("v-"+x.dataset.v).scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}));
-$("buy").onclick=()=>pay(b,total,half);
+$("buy").onclick=()=>pay(b);
 }
 
-function pay(b,total,half){
+function pay(b){
 if(!user){pending=b;login();return;}
-$("pay").innerHTML=`<p><b>بنكيلي — رمز التاجر: ${BANKILY_CODE}</b><br>الآن: ${money(half)} • عند الاستلام: ${money(total-half)}</p>
+const half=PRICE/2;
+$("pay").innerHTML=`<p><b>بنكيلي — رمز التاجر: ${BANKILY_CODE}</b><br>الآن: ${money(half)} • عند الاستلام: ${money(half)}</p>
 <form id="bf"><label>الاسم<input name="nm" required maxlength="80"></label>
 <label>الهاتف<input name="phone" type="tel" maxlength="8" required value="${esc(user.phone)}"></label>
 <label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label>
 <button class="main">إرسال الطلب</button><p id="msg"></p></form>`;
-$("bf").scrollIntoView({behavior:"smooth"});
+$("bf").scrollIntoView({behavior:"smooth",block:"center"});
 $("bf").onsubmit=async e=>{
 e.preventDefault();const f=e.target.elements,btn=e.target.querySelector("button"),phone=digits(f.phone.value),name=f.nm.value.trim();
 if(phone.length!==8){$("msg").textContent="أدخل 8 أرقام.";return;}
@@ -168,9 +172,9 @@ try{
 const bmp=await createImageBitmap(f.shot.files[0]),k=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
 c.width=bmp.width*k;c.height=bmp.height*k;c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
 const shot=c.toDataURL("image/jpeg",.8).split(",")[1],id="ORD-"+Date.now().toString().slice(-6);
-const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user.token||"",bike:b.name,price:total,pay:"بنكيلي",name,phone,shot})});
-if(!r.ok)throw 0;
-orders.unshift({id,bikeId:b.id,bikeName:b.name,pay:"بنكيلي",total,deposit:half,remaining:total-half,status:"محجوز",name,phone,createdAt:new Date().toLocaleString("ar-MR")});
+const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:user.token||"",bike:b.name,price:PRICE,pay:"بنكيلي",name,phone,shot})});
+if(!r.ok){btn.disabled=false;$("msg").textContent="تعذر الإرسال، رمز الخطأ: "+r.status;return;}
+orders.unshift({id,bikeId:b.id,bikeName:b.name,pay:"بنكيلي",total:PRICE,deposit:half,remaining:half,status:"محجوز",name,phone,createdAt:new Date().toLocaleString("ar-MR")});
 await save();
 $("msg").textContent="تم إرسال الطلب. رقمه: "+id;
 }catch{btn.disabled=false;$("msg").textContent="تعذر الإرسال.";}
@@ -181,17 +185,20 @@ function login(){
 page("تسجيل الدخول");
 $("app").innerHTML=`<div class="box"><form id="lf"><label>الهاتف (8 أرقام)<input name="phone" type="tel" maxlength="8" required></label>
 <label>كلمة السر (6 أرقام)<input name="pw" type="password" inputmode="numeric" maxlength="6" required></label>
+<p class="meta">أول مرة؟ اختر 6 أرقام وسيُنشأ حسابك.</p>
 <button class="main">دخول</button><p id="msg"></p></form></div>`;
 $("lf").onsubmit=async e=>{
-e.preventDefault();const f=e.target.elements,phone=digits(f.phone.value),password=digits(f.pw.value);
-if(phone.length!==8||password.length!==6){$("msg").textContent="تأكد من الأرقام.";return;}
+e.preventDefault();const f=e.target.elements,phone=digits(f.phone.value),password=digits(f.pw.value),msg=$("msg");
+if(phone.length!==8||password.length!==6){msg.textContent="الهاتف 8 أرقام وكلمة السر 6.";return;}
 const call=mode=>fetch("/api/auth",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,password,mode})});
 try{
 let r=await call("login");if(r.status===401)r=await call("register");
-if(!r.ok){$("msg").textContent="كلمة السر خطأ أو تعذر الدخول.";return;}
+if(r.status===409){msg.textContent="هذا الرقم مسجل بكلمة سر أخرى.";return;}
+if(!r.ok){msg.textContent="خلل في الخادم، رمز الخطأ: "+r.status;return;}
 const j=await r.json().catch(()=>({}));keepUser({phone,token:j.token||""});
-const b=pending;pending=null;nav();b?detail(b):home();
-}catch{$("msg").textContent="لا يوجد اتصال.";}
+const b=pending;pending=null;nav();
+if(b){detail(b);pay(b);}else home();
+}catch{msg.textContent="لا يوجد اتصال.";}
 };
 }
 function account(){
@@ -204,32 +211,26 @@ page("دخول الإدارة");
 $("app").innerHTML=`<div class="box"><form id="af"><label>مفتاح الأدمن<input name="key" type="password" required></label><button class="main">دخول</button></form></div>`;
 $("af").onsubmit=async e=>{e.preventDefault();adminKey=e.target.elements.key.value.trim();store("adminKey",adminKey);await sync();admin();};
 }
-
 function admin(){
 page("لوحة التحكم");
-const inp=(n,l,t="text")=>`<label>${l}<input name="${n}" type="${t}"></label>`;
-const sel=(n,l,o)=>`<label>${l}<select name="${n}">${o.map(x=>`<option>${x}</option>`).join("")}</select></label>`;
+const inp=(n,l)=>`<label>${l}<input name="${n}"></label>`;
 $("app").innerHTML=`<div class="box"><form id="df">
 <label>اختيار للتعديل<select name="editId"><option value="">-- إضافة جديدة --</option>${bikes.map(b=>`<option value="${b.id}">${b.id} - ${esc(b.name)}</option>`).join("")}</select></label>
-${inp("nm","الاسم")}${sel("cat","النوع",CATS)}${sel("fuel","الوقود",["إيسانس","مازوت","كهربائية"])}
-${inp("cc","سعة المحرك","number")}${inp("price","السعر (MRU)","number")}
-${FIELDS.map(([k,l])=>inp(k,l)).join("")}
-${VIEWS.map(([v,l])=>inp("img_"+v,"رابط صورة "+l)).join("")}
+${inp("nm","الاسم")}<label>الوقود<select name="fuel"><option>إيسانس</option><option>مازوت</option><option>كهربائية</option></select></label>
+${inp("cc","سعة المحرك")}${FIELDS.map(([k,l])=>inp(k,l)).join("")}
 <button class="main">حفظ</button><button type="button" class="ghost" id="del">حذف</button></form></div>
 <div class="box"><h3>الطلبات (${orders.length})</h3>${orders.map((o,i)=>`<p><b>${esc(o.id)} — ${esc(o.bikeName)}</b><br>${esc(o.name)} • ${esc(o.phone)}<select data-o="${i}">${STATUSES.map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></p>`).join("")}</div>
 <button class="ghost" id="lo">خروج الإدارة</button>`;
-const df=$("df"),f=df.elements,cur=()=>bikes.find(b=>b.id==f.editId.value);
+const f=$("df").elements,cur=()=>bikes.find(b=>b.id==f.editId.value);
 f.editId.onchange=()=>{
-const b=cur()||{cat:CATS[0],fuel:"إيسانس",state:"جديد"};
-["cat","fuel","cc","price",...FIELDS.map(x=>x[0])].forEach(k=>f[k].value=b[k]??"");
+const b=cur()||{fuel:"إيسانس"};
+["fuel","cc",...FIELDS.map(x=>x[0])].forEach(k=>f[k].value=b[k]??"");
 f.nm.value=b.name||"";
-VIEWS.forEach(([v])=>f["img_"+v].value=(b.photos&&b.photos[v])||(v==="right"&&b.photo)||"");
 };
-df.onsubmit=async e=>{
+$("df").onsubmit=async e=>{
 e.preventDefault();if(!f.nm.value.trim())return alert("اكتب الاسم");
-const old=cur(),item={...old,id:old?old.id:Math.max(0,...bikes.map(b=>b.id))+1,name:f.nm.value.trim(),cat:f.cat.value,fuel:f.fuel.value,cc:Number(f.cc.value)||0,price:Number(f.price.value)||0,photo:"",photos:{}};
+const old=cur(),item={...old,id:old?old.id:Math.max(0,...bikes.map(b=>b.id))+1,name:f.nm.value.trim(),fuel:f.fuel.value,cc:f.cc.value.trim(),price:PRICE,state:"جديد"};
 FIELDS.forEach(([k])=>item[k]=f[k].value.trim());
-VIEWS.forEach(([v])=>item.photos[v]=f["img_"+v].value.trim());
 bikes=old?bikes.map(b=>b.id===item.id?item:b):[item,...bikes];
 alert(await save()?"تم الحفظ":"حُفظ على هذا الهاتف فقط");admin();
 };
