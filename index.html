@@ -4,55 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#ff6a00">
+<meta name="theme-color" content="#e11d2a">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>سوق الدراجات</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
 :root{
-  --acc:#ff6a00;--acc-dark:#d95500;--bg:#f4f5f7;--card:#fff;--fg:#181a1f;--mute:#6b7280;--line:#e5e7eb;
+  --acc:#e11d2a;--acc-dark:#b91c1c;--bg:#f5f6f8;--card:#fff;--fg:#181a1f;--mute:#6b7280;--line:#e5e7eb;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 Cairo,Tahoma,sans-serif;padding-bottom:74px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 Cairo,Tahoma,sans-serif;padding-bottom:76px}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:10px 12px}
 .bar{max-width:1040px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .brand{font-weight:800;font-size:17px;color:var(--acc);white-space:nowrap;cursor:pointer}
-.search{flex:1;display:flex;background:#f3f4f6;border:1.5px solid var(--fg);border-radius:999px;padding:2px 4px 2px 12px}
+.search{flex:1;display:flex;background:#f3f4f6;border:1.5px solid #181a1f;border-radius:999px;padding:2px 4px 2px 12px}
 .search input{flex:1;border:0;background:transparent;font:inherit;outline:none;padding:6px;min-width:0}
-.search button{border:0;background:var(--fg);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.search button{border:0;background:#181a1f;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
 .ghost{border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
 
 main{max-width:1040px;margin:0 auto;padding:12px}
 .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;border:1px solid var(--line);background:#fff;color:var(--fg);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
-.cats button.on{background:var(--fg);color:#fff;border-color:var(--fg)}
+.cats button.on{background:#181a1f;color:#fff;border-color:#181a1f}
 
-.sec-title{margin:14px 0 8px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
 @media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.pic{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:8px;border-bottom:1px solid #f0f1f3}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0}
+.pic{background:#fff;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;padding:6px;border-bottom:1px solid #f0f1f3}
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
-.body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
-.price-big{font-weight:800;font-size:18px;color:var(--acc-dark);line-height:1.2}
+.body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.price-big{font-weight:800;font-size:17px;color:var(--acc-dark);line-height:1.2}
 .split{background:#f9fafb;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:11.5px;display:grid;gap:2px}
-.split b{color:var(--fg)}
 .name{font-weight:800;font-size:14px;color:var(--fg)}
 .meta{font-size:11.5px;color:var(--mute)}
-.tagline{font-size:12px;color:#374151}
 .card .btn{margin-top:auto;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:8px;padding:9px;cursor:pointer;font-size:13px}
 
-.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-width:600px;margin:0 auto}
-.hero-pic{background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:12px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;max-width:640px;margin:0 auto}
+.hero-pic{background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:10px}
 .hero-pic img{max-width:100%;max-height:100%;object-fit:contain}
-.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.thumbs img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px;cursor:pointer}
-.thumbs img.on{border-color:var(--acc)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}
-dt{color:var(--mute)}dd{margin:0;font-weight:700}
-.main{width:100%;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:10px;cursor:pointer;font-size:15px}
+.subtabs{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:2px solid var(--line);margin-top:12px}
+.subtabs button{border:0;background:none;padding:10px;font:inherit;font-weight:800;color:var(--mute);cursor:pointer;position:relative}
+.subtabs button.on{color:var(--acc)}
+.subtabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--acc)}
+
+.specs{width:100%;border-collapse:collapse;margin-top:8px}
+.specs tr{border-bottom:1px solid #f0f1f3}
+.specs td{padding:9px 6px;font-size:13px}
+.specs td:first-child{color:var(--mute);width:44%}
+.specs td:last-child{font-weight:700;text-align:left}
+
+.main{width:100%;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:12px;cursor:pointer;font-size:15px}
 .main.dark{background:#181a1f}
 label{display:block;margin-top:10px;font-weight:700;font-size:13px}
 input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:4px;background:#fff}
@@ -71,77 +74,77 @@ input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 <nav class="bottom-nav" id="nav"></nav>
 
 <script>
-const BANKILY_CODE = "000000"; // ضع رمز تاجر بنكيلي الحقيقي
+const BANKILY_CODE = "000000";
 const ORDER_STATUSES = ["محجوز", "جاهز", "مُسلَّم ومدفوع بالكامل"];
+const PALETTE = ["#dc2626","#2563eb","#16a34a","#111827","#d97706","#7c3aed","#0d9488"];
 
 const DEFAULT_BIKES = [
-  {id:1,name:"TVS HLX 100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:2,name:"TVS HLX 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:3,name:"TVS HLX 150",cat:"اقتصادية",cc:150,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:4,name:"Bajaj Boxer 100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:5,name:"Bajaj Boxer 150",cat:"اقتصادية",cc:150,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:6,name:"Honda Ace 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:7,name:"Honda CG 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:8,name:"Haojue 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:9,name:"Lifan 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:10,name:"Yamaha Crux",cat:"اقتصادية",cc:106,price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:11,name:"Yamaha YBR 125",cat:"اقتصادية",cc:125,price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:12,name:"Docker C50",cat:"اقتصادية",cc:50,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:13,name:"Docker C100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:14,name:"Peugeot 103",cat:"اقتصادية",cc:50,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:15,name:"Jakarta (جاكرتا)",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:1,name:"TVS HLX 100",cat:"اقتصادية",cc:100,fuel:"إيسانس",state:"جديد",brake:"أسطواني أمامي وخلفي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"109 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:2,name:"TVS HLX 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"أسطواني أمامي وخلفي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"112 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:3,name:"TVS HLX 150",cat:"اقتصادية",cc:150,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي + أسطواني خلفي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"122 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:4,name:"Bajaj Boxer 100",cat:"اقتصادية",cc:100,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"ركل",weight:"108 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:5,name:"Bajaj Boxer 150",cat:"اقتصادية",cc:150,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"123 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:6,name:"Honda Ace 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"113 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:7,name:"Honda CG 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"117 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:8,name:"Haojue 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"118 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:9,name:"Lifan 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"115 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:10,name:"Yamaha Crux",cat:"اقتصادية",cc:106,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"109 كجم",price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:11,name:"Yamaha YBR 125",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"126 كجم",price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:12,name:"Docker C50",cat:"اقتصادية",cc:50,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"85 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:13,name:"Docker C100",cat:"اقتصادية",cc:100,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"96 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:14,name:"Peugeot 103",cat:"اقتصادية",cc:50,fuel:"إيسانس",state:"جديد",brake:"أسطواني",cooling:"تبريد هواء",start:"دواسة / ركل",weight:"52 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:15,name:"Jakarta (جاكرتا)",cat:"اقتصادية",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"116 كجم",price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
 
-  {id:16,name:"Kymco Agility 125",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:17,name:"SYM Symphony",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:18,name:"Honda PCX 125",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:19,name:"Honda SH 150",cat:"سكوتر",cc:150,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
-  {id:20,name:"Yamaha NMAX 155",cat:"سكوتر",cc:155,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
-  {id:21,name:"Yamaha XMAX 300",cat:"سكوتر",cc:300,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
-  {id:22,name:"Yamaha TMAX",cat:"سكوتر",cc:560,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
-  {id:23,name:"Vespa Primavera",cat:"سكوتر",cc:150,price:0,tagline:"سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:16,name:"Kymco Agility 125",cat:"سكوتر",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي",weight:"119 كجم",price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:17,name:"SYM Symphony",cat:"سكوتر",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد هواء",start:"كهربائي",weight:"124 كجم",price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:18,name:"Honda PCX 125",cat:"سكوتر",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد سائل",start:"كهربائي",weight:"130 كجم",price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:19,name:"Honda SH 150",cat:"سكوتر",cc:150,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"134 كجم",price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:20,name:"Yamaha NMAX 155",cat:"سكوتر",cc:155,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"131 كجم",price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:21,name:"Yamaha XMAX 300",cat:"سكوتر",cc:300,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"179 كجم",price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:22,name:"Yamaha TMAX",cat:"سكوتر",cc:560,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"218 كجم",price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:23,name:"Vespa Primavera",cat:"سكوتر",cc:150,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي",weight:"130 كجم",price:0,tagline:"سكوتر — دراجة نارية جديدة.",photo:""},
 
-  {id:24,name:"Bajaj Pulsar 150",cat:"متوسطة",cc:150,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:25,name:"Bajaj Pulsar NS200",cat:"متوسطة",cc:200,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:26,name:"TVS Apache RTR 160",cat:"متوسطة",cc:160,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:27,name:"Benelli 180S",cat:"متوسطة",cc:180,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:28,name:"Honda XR 150L",cat:"متوسطة",cc:150,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:29,name:"Yamaha DT 125",cat:"متوسطة",cc:125,price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:30,name:"Royal Enfield Classic 350",cat:"متوسطة",cc:350,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:31,name:"Royal Enfield Himalayan",cat:"متوسطة",cc:411,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:32,name:"Yamaha MT-03",cat:"متوسطة",cc:321,price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
-  {id:33,name:"Benelli TRK 502X",cat:"متوسطة",cc:500,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:24,name:"Bajaj Pulsar 150",cat:"متوسطة",cc:150,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"144 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:25,name:"Bajaj Pulsar NS200",cat:"متوسطة",cc:200,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"155 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:26,name:"TVS Apache RTR 160",cat:"متوسطة",cc:160,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"139 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:27,name:"Benelli 180S",cat:"متوسطة",cc:180,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"145 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:28,name:"Honda XR 150L",cat:"متوسطة",cc:150,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد هواء",start:"كهربائي + ركل",weight:"129 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:29,name:"Yamaha DT 125",cat:"متوسطة",cc:125,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي",cooling:"تبريد سائل",start:"كهربائي + ركل",weight:"122 كجم",price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:30,name:"Royal Enfield Classic 350",cat:"متوسطة",cc:350,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد هواء/زيت",start:"كهربائي",weight:"195 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:31,name:"Royal Enfield Himalayan",cat:"متوسطة",cc:411,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد هواء/زيت",start:"كهربائي",weight:"199 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:32,name:"Yamaha MT-03",cat:"متوسطة",cc:321,fuel:"إيسانس",state:"جديد",brake:"قرص أمامي وخلفي",cooling:"تبريد سائل",start:"كهربائي",weight:"168 كجم",price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:33,name:"Benelli TRK 502X",cat:"متوسطة",cc:500,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"235 كجم",price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
 
-  {id:34,name:"CFMoto 650 MT",cat:"غالية",cc:650,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:35,name:"Yamaha MT-07",cat:"غالية",cc:689,price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:36,name:"Kawasaki Z900",cat:"غالية",cc:948,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:37,name:"Yamaha R1",cat:"غالية",cc:1000,price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:38,name:"Honda X-ADV",cat:"غالية",cc:750,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:39,name:"Honda Africa Twin",cat:"غالية",cc:1100,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
-  {id:40,name:"Honda Gold Wing",cat:"غالية",cc:1800,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""}
+  {id:34,name:"CFMoto 650 MT",cat:"غالية",cc:650,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"218 كجم",price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:35,name:"Yamaha MT-07",cat:"غالية",cc:689,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"184 كجم",price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:36,name:"Kawasaki Z900",cat:"غالية",cc:948,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"212 كجم",price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:37,name:"Yamaha R1",cat:"غالية",cc:1000,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"201 كجم",price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:38,name:"Honda X-ADV",cat:"غالية",cc:750,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"236 كجم",price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:39,name:"Honda Africa Twin",cat:"غالية",cc:1100,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"226 كجم",price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:40,name:"Honda Gold Wing",cat:"غالية",cc:1800,fuel:"إيسانس",state:"جديد",brake:"أقراص مزدوجة",cooling:"تبريد سائل",start:"كهربائي",weight:"365 كجم",price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""}
 ];
 
-const CAT_COLORS = {"اقتصادية":"#2563eb","سكوتر":"#0d9488","متوسطة":"#ea580c","غالية":"#111827"};
-function sketchBike(cat, alt=false){
-  const c = CAT_COLORS[cat] || "#ff6a00";
-  const flip = alt ? 'transform="translate(400,0) scale(-1,1)"' : '';
-  const isScooter = cat === "سكوتر";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
-    <rect width="400" height="240" fill="#ffffff"/>
-    <g ${flip}>
-      <circle cx="96" cy="176" r="38" fill="none" stroke="#1f2937" stroke-width="10"/>
-      <circle cx="96" cy="176" r="14" fill="#e5e7eb"/>
-      <circle cx="304" cy="176" r="38" fill="none" stroke="#1f2937" stroke-width="10"/>
-      <circle cx="304" cy="176" r="14" fill="#e5e7eb"/>
-      ${isScooter
-        ? `<path d="M96 176 L150 176 L180 120 L275 95 L304 176" fill="none" stroke="#374151" stroke-width="7"/>
-           <path d="M155 155 Q210 155 255 135 L288 86 L252 78 L205 112 L152 118 Z" fill="${c}"/>`
-        : `<path d="M96 176 L175 176 L218 122 L304 176" fill="none" stroke="#374151" stroke-width="7"/>
-           <path d="M145 122 L205 94 L276 96 L298 126 L232 135 L168 134 Z" fill="${c}"/>
-           <path d="M180 124 L235 124 L222 162 L175 162 Z" fill="#4b5563"/>`
-      }
-      <line x1="274" y1="96" x2="255" y2="56" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
-      <line x1="240" y1="56" x2="278" y2="56" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
-    </g>
+function catalogSvg(b){
+  const col = PALETTE[(b.id - 1) % PALETTE.length];
+  const isScooter = b.cat === "سكوتر";
+  const isSport = b.cat === "غالية";
+  const body = isScooter
+    ? `<path d="M135 162 L210 162 L245 112 L306 86 L326 168 L280 168 L266 125 L196 135 L155 158 Z" fill="${col}"/>`
+    : isSport
+    ? `<path d="M118 152 L176 105 L278 92 L322 128 L292 152 L215 152 L172 162 Z" fill="${col}"/>`
+    : `<path d="M124 146 L185 104 L276 100 L310 130 L238 136 L176 138 Z" fill="${col}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240">
+    <rect width="420" height="240" fill="#ffffff"/>
+    <ellipse cx="210" cy="204" rx="145" ry="10" fill="#f1f5f9"/>
+    <circle cx="116" cy="172" r="34" fill="none" stroke="#1f2937" stroke-width="9"/>
+    <circle cx="116" cy="172" r="12" fill="#e5e7eb"/>
+    <circle cx="312" cy="172" r="34" fill="none" stroke="#1f2937" stroke-width="9"/>
+    <circle cx="312" cy="172" r="12" fill="#e5e7eb"/>
+    <line x1="116" y1="172" x2="215" y2="172" stroke="#374151" stroke-width="6"/>
+    <line x1="215" y1="172" x2="312" y2="172" stroke="#374151" stroke-width="6"/>
+    ${body}
+    <rect x="184" y="130" width="66" height="36" rx="6" fill="#4b5563"/>
+    <path d="M276 100 L306 58 L334 58" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
@@ -153,29 +156,19 @@ const fmtMRU = n => Number(n).toLocaleString("en-US") + " MRU";
 
 let bikes = structuredClone(DEFAULT_BIKES);
 let orders = [];
-let user = null;
-let q = "", cat = "الكل", pendingBike = null, adminKey = "";
+let user = null, q = "", cat = "الكل", pendingBike = null, adminKey = "";
 
 try{ user = JSON.parse(localStorage.getItem("moto_user_v1") || "null"); }catch{}
 try{ adminKey = localStorage.getItem("adminKey") || ""; }catch{}
 try{
-  const sb = JSON.parse(localStorage.getItem("moto_bikes_v2") || "null");
+  const sb = JSON.parse(localStorage.getItem("moto_bikes_v3") || "null");
   if(Array.isArray(sb) && sb.length) bikes = sb;
-  const so = JSON.parse(localStorage.getItem("moto_orders_v2") || "[]");
+  const so = JSON.parse(localStorage.getItem("moto_orders_v3") || "[]");
   if(Array.isArray(so)) orders = so;
 }catch{}
 
-function keepUser(u){
-  user = u;
-  try{ u ? localStorage.setItem("moto_user_v1", JSON.stringify(u)) : localStorage.removeItem("moto_user_v1"); }catch{}
-}
-
-function persistLocal(){
-  try{
-    localStorage.setItem("moto_bikes_v2", JSON.stringify(bikes));
-    localStorage.setItem("moto_orders_v2", JSON.stringify(orders));
-  }catch{}
-}
+function keepUser(u){ user = u; try{ u ? localStorage.setItem("moto_user_v1", JSON.stringify(u)) : localStorage.removeItem("moto_user_v1"); }catch{} }
+function persistLocal(){ try{ localStorage.setItem("moto_bikes_v3", JSON.stringify(bikes)); localStorage.setItem("moto_orders_v3", JSON.stringify(orders)); }catch{} }
 
 async function syncServer(){
   try{
@@ -183,7 +176,6 @@ async function syncServer(){
     if(!r.ok) return;
     const j = await r.json();
     if(Array.isArray(j.bikes) && j.bikes.length) bikes = j.bikes;
-    else if(j.prices) bikes = bikes.map(b => ({...b, price: Number(j.prices[b.id] ?? b.price) || 0}));
     if(Array.isArray(j.orders)) orders = j.orders;
     persistLocal();
   }catch{}
@@ -193,15 +185,9 @@ async function saveServer(payload){
   persistLocal();
   if(!adminKey) return { ok:false };
   try{
-    const r = await fetch("/api/admin",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","x-admin-key":adminKey},
-      body:JSON.stringify(payload)
-    });
+    const r = await fetch("/api/admin",{ method:"POST", headers:{"Content-Type":"application/json","x-admin-key":adminKey}, body:JSON.stringify(payload) });
     return { ok:r.ok };
-  }catch{
-    return { ok:false };
-  }
+  }catch{ return { ok:false }; }
 }
 
 function setNav(active){
@@ -235,7 +221,7 @@ function home(){
   const cats = ["الكل","اقتصادية","سكوتر","متوسطة","غالية"];
   appEl.innerHTML = `
     <div class="cats" id="cats">${cats.map(c=>`<button data-c="${c}" class="${c===cat?'on':''}">${c}</button>`).join("")}</div>
-    <div id="sections"></div>
+    <div class="grid" id="grid"></div>
   `;
   $("cats").querySelectorAll("button").forEach(btn => btn.onclick = () => { cat=btn.dataset.c; home(); });
   drawGrid();
@@ -243,41 +229,29 @@ function home(){
 
 function drawGrid(){
   const term = q.trim().toLowerCase();
-  const filtered = bikes.filter(b => (cat==="الكل" || b.cat===cat) && b.name.toLowerCase().includes(term));
-  const groups = cat==="الكل" ? ["اقتصادية","سكوتر","متوسطة","غالية"] : [cat];
-
-  $("sections").innerHTML = groups.map(g => {
-    const items = filtered.filter(b => b.cat===g);
-    if(!items.length) return "";
+  const list = bikes.filter(b => (cat==="الكل" || b.cat===cat) && b.name.toLowerCase().includes(term));
+  $("grid").innerHTML = list.map(b => {
+    const total = Number(b.price) || 0;
+    const half = Math.round(total / 2);
+    const img = b.photo || catalogSvg(b);
     return `
-      <div class="sec-title"><span>${g}</span><small class="meta">${items.length} دراجة</small></div>
-      <div class="grid">
-        ${items.map(b => {
-          const total = Number(b.price) || 0;
-          const half = Math.round(total / 2);
-          const img = b.photo || sketchBike(b.cat, false);
-          return `
-            <article class="card" data-id="${b.id}">
-              <div class="pic"><img src="${img}" alt="${b.name}" loading="lazy" onerror="this.src='${sketchBike(b.cat,false)}'"></div>
-              <div class="body">
-                <div class="price-big">${fmtMRU(total)}</div>
-                <div class="split">
-                  <span>ادفع الآن (50%): <b>${fmtMRU(half)}</b></span>
-                  <span>عند الاستلام (50%): <b>${fmtMRU(total - half)}</b></span>
-                </div>
-                <div class="name">${b.name}</div>
-                <div class="meta">${b.cat} • ${b.cc} سم³</div>
-                <div class="tagline">${b.tagline || ""}</div>
-                <button type="button" class="btn" data-buy="${b.id}">اشتري الآن</button>
-              </div>
-            </article>
-          `;
-        }).join("")}
-      </div>
+      <article class="card" data-id="${b.id}">
+        <div class="pic"><img src="${img}" alt="${b.name}" onerror="this.src='${catalogSvg(b)}'"></div>
+        <div class="body">
+          <div class="price-big">${fmtMRU(total)}</div>
+          <div class="split">
+            <span>50% الآن: <b>${fmtMRU(half)}</b></span>
+            <span>50% الاستلام: <b>${fmtMRU(total - half)}</b></span>
+          </div>
+          <div class="name">${b.name}</div>
+          <div class="meta">${b.cat} • ${b.fuel} • ${b.cc} سم³</div>
+          <button type="button" class="btn" data-buy="${b.id}">اشتري الآن</button>
+        </div>
+      </article>
     `;
   }).join("") || `<p>لا توجد نتائج.</p>`;
 
-  $("sections").querySelectorAll(".card").forEach(card => {
+  $("grid").querySelectorAll(".card").forEach(card => {
     const b = bikes.find(x => x.id === Number(card.dataset.id));
     card.onclick = () => detail(b, false);
     card.querySelector("[data-buy]").onclick = e => { e.stopPropagation(); detail(b, true); };
@@ -289,134 +263,96 @@ function detail(b, openPay=false){
   setNav("home");
   const total = Number(b.price) || 0;
   const half = Math.round(total / 2);
-  const p1 = b.photo || sketchBike(b.cat, false);
-  const p2 = b.photo || sketchBike(b.cat, true);
+  const img = b.photo || catalogSvg(b);
 
   topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>${b.name}</b></div>`;
   $("back").onclick = home;
 
   appEl.innerHTML = `
     <div class="box">
-      <div class="hero-pic"><img id="big" src="${p1}" alt="${b.name}"></div>
-      <div class="thumbs" id="thumbs">
-        <img src="${p1}" class="on" alt="زاوية 1">
-        <img src="${p2}" alt="زاوية 2">
-      </div>
+      <div class="hero-pic"><img src="${img}" alt="${b.name}" onerror="this.src='${catalogSvg(b)}'"></div>
       <div class="price-big" style="margin-top:12px">${fmtMRU(total)}</div>
-      <p class="tagline">${b.tagline || ""}</p>
-      <dl>
-        <dt>الاسم</dt><dd>${b.name}</dd>
-        <dt>النوع</dt><dd>${b.cat}</dd>
-        <dt>سعة المحرك</dt><dd>${b.cc} سم³</dd>
-        <dt>طريقة الدفع</dt><dd>بنكيلي (رمز التاجر: ${BANKILY_CODE})</dd>
-        <dt>ادفع الآن (50%)</dt><dd>${fmtMRU(half)}</dd>
-        <dt>عند الاستلام (50%)</dt><dd>${fmtMRU(total - half)}</dd>
-      </dl>
-      <button class="main" id="payBankily">دفع الآن عبر بنكيلي</button>
-      <div id="payBox"></div>
+      <div class="meta">${b.tagline || ""}</div>
+      <div class="subtabs">
+        <button class="on" id="tabSpec">المواصفات الكاملة</button>
+        <button id="tabPay">الدفع عبر بنكيلي</button>
+      </div>
+      <div id="tabBody"></div>
     </div>
   `;
 
-  const ts = [...$("thumbs").querySelectorAll("img")];
-  ts.forEach(im => im.onclick = () => {
-    $("big").src = im.src;
-    ts.forEach(x => x.classList.remove("on"));
-    im.classList.add("on");
-  });
-
-  const openForm = () => {
-    if(!user){
-      pendingBike = b;
-      loginView();
-      return;
-    }
-    renderBankilyForm(b, half, total - half);
+  const showSpec = () => {
+    $("tabSpec").classList.add("on"); $("tabPay").classList.remove("on");
+    $("tabBody").innerHTML = `
+      <table class="specs">
+        <tr><td>الحالة</td><td>${b.state || "جديد"}</td></tr>
+        <tr><td>النوع</td><td>${b.cat}</td></tr>
+        <tr><td>الوقود</td><td>${b.fuel || "إيسانس"}</td></tr>
+        <tr><td>سعة المحرك</td><td>${b.cc} سم³</td></tr>
+        <tr><td>التشغيل</td><td>${b.start || "كهربائي"}</td></tr>
+        <tr><td>التبريد</td><td>${b.cooling || "تبريد هواء"}</td></tr>
+        <tr><td>الفرامل</td><td>${b.brake || "قياسية"}</td></tr>
+        <tr><td>الوزن</td><td>${b.weight || "غير محدد"}</td></tr>
+        <tr><td>السعر الكامل</td><td>${fmtMRU(total)}</td></tr>
+        <tr><td>50% الآن</td><td>${fmtMRU(half)}</td></tr>
+        <tr><td>50% عند الاستلام</td><td>${fmtMRU(total - half)}</td></tr>
+      </table>
+      <button class="main" id="goPay">دفع الآن عبر بنكيلي</button>
+    `;
+    $("goPay").onclick = showPay;
   };
 
-  $("payBankily").onclick = openForm;
-  if(openPay) openForm();
-}
-
-function renderBankilyForm(b, half, rem){
-  $("payBox").innerHTML = `
-    <div class="box" style="margin-top:12px;background:#f9fafb">
-      <b>الدفع عبر بنكيلي — رمز التاجر: ${BANKILY_CODE}</b>
-      <div class="meta">المبلغ المطلوب الآن (50%): <b>${fmtMRU(half)}</b> • المتبقي عند الاستلام: <b>${fmtMRU(rem)}</b></div>
-      <form id="bf">
-        <label>الاسم<input name="name" required maxlength="80"></label>
-        <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required value="${user.phone || ''}"></label>
-        <label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label>
-        <button class="main" type="submit">تأكيد وإرسال الطلب</button>
-        <p class="meta" id="bmsg"></p>
-      </form>
-    </div>
-  `;
-
-  $("bf").onsubmit = async e => {
-    e.preventDefault();
-    const f = e.target.elements, msg = $("bmsg"), btn = e.target.querySelector("button");
-    const phone = digits(f.phone.value);
-    if(!/^\d{8}$/.test(phone)){ msg.textContent = "أدخل رقم هاتف موريتاني من 8 أرقام."; return; }
-    btn.disabled = true; msg.textContent = "جارٍ الإرسال...";
-    try{
-      const bmp = await createImageBitmap(f.shot.files[0]);
-      const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
-      const c = document.createElement("canvas");
-      c.width = bmp.width * k; c.height = bmp.height * k;
-      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-      const shot = c.toDataURL("image/jpeg", .8).split(",")[1];
-
-      const id = "ORD-" + Date.now().toString().slice(-6);
-      const order = {
-        id,
-        bikeId: b.id,
-        bikeName: b.name,
-        pay: "بنكيلي",
-        total: Number(b.price) || 0,
-        deposit: half,
-        remaining: rem,
-        status: "محجوز",
-        name: f.name.value.trim(),
-        phone,
-        createdAt: new Date().toLocaleString("ar-MR")
-      };
-      orders.unshift(order);
-      await saveServer({ bikes, orders });
-
-      // إرسال اختياري إلى /api/order إذا كان مفعلاً في الخادم
-      fetch("/api/order",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          token: user.token || "",
-          bike: b.name,
-          price: b.price || 0,
-          pay: "بنكيلي",
-          name: order.name,
-          phone,
-          shot
-        })
-      }).catch(()=>{});
-
-      msg.innerHTML = `تم إرسال الطلب. رقم الطلب: <span class="order-id">${id}</span>`;
-    }catch{
-      btn.disabled = false;
-      msg.textContent = "تعذر إرسال الطلب، حاول مرة أخرى.";
-    }
+  const showPay = () => {
+    if(!user){ pendingBike = b; loginView(); return; }
+    $("tabPay").classList.add("on"); $("tabSpec").classList.remove("on");
+    $("tabBody").innerHTML = `
+      <div class="box" style="margin-top:12px;background:#f9fafb">
+        <b>بنكيلي — رمز التاجر: ${BANKILY_CODE}</b>
+        <div class="meta">المبلغ الآن (50%): <b>${fmtMRU(half)}</b> • عند الاستلام: <b>${fmtMRU(total - half)}</b></div>
+        <form id="bf">
+          <label>الاسم<input name="name" required maxlength="80"></label>
+          <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required value="${user.phone || ''}"></label>
+          <label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label>
+          <button class="main" type="submit">إرسال الطلب</button>
+          <p class="meta" id="bmsg"></p>
+        </form>
+      </div>
+    `;
+    $("bf").onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target.elements, msg = $("bmsg"), btn = e.target.querySelector("button");
+      const phone = digits(f.phone.value);
+      if(!/^\d{8}$/.test(phone)){ msg.textContent = "أدخل 8 أرقام للهاتف."; return; }
+      btn.disabled = true; msg.textContent = "جارٍ الإرسال...";
+      try{
+        const bmp = await createImageBitmap(f.shot.files[0]);
+        const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement("canvas");
+        c.width = bmp.width * k; c.height = bmp.height * k;
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        const shot = c.toDataURL("image/jpeg", .8).split(",")[1];
+        const id = "ORD-" + Date.now().toString().slice(-6);
+        orders.unshift({ id, bikeId:b.id, bikeName:b.name, pay:"بنكيلي", total, deposit:half, remaining:total-half, status:"محجوز", name:f.name.value.trim(), phone, createdAt:new Date().toLocaleString("ar-MR") });
+        await saveServer({ bikes, orders });
+        fetch("/api/order",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ token:user.token||"", bike:b.name, price:total, pay:"بنكيلي", name:f.name.value.trim(), phone, shot }) }).catch(()=>{});
+        msg.innerHTML = `تم إرسال الطلب. رقم الطلب: <span class="order-id">${id}</span>`;
+      }catch{ btn.disabled = false; msg.textContent = "تعذر الإرسال."; }
+    };
   };
+
+  if(openPay) showPay(); else showSpec();
 }
 
 function loginView(){
-  scrollTo(0,0);
-  setNav("acc");
+  scrollTo(0,0); setNav("acc");
   topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>تسجيل الدخول</b></div>`;
   $("back").onclick = () => { pendingBike = null; home(); };
   appEl.innerHTML = `
     <div class="box">
       <h2>تسجيل الدخول</h2>
       <form id="lf">
-        <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required autocomplete="username"></label>
-        <label>كلمة السر (6 أرقام)<input name="password" type="password" inputmode="numeric" pattern="\\d{6}" maxlength="6" required autocomplete="current-password"></label>
+        <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required></label>
+        <label>كلمة السر (6 أرقام)<input name="password" type="password" inputmode="numeric" pattern="\\d{6}" maxlength="6" required></label>
         <button class="main" type="submit">دخول</button>
         <p class="meta" id="lmsg"></p>
       </form>
@@ -424,34 +360,18 @@ function loginView(){
   `;
   $("lf").onsubmit = async e => {
     e.preventDefault();
-    const f = e.target.elements, msg = $("lmsg");
-    const phone = digits(f.phone.value);
-    const password = digits(f.password.value);
-    if(!/^\d{8}$/.test(phone)){ msg.textContent = "رقم الهاتف يجب أن يتكون من 8 أرقام."; return; }
-    if(!/^\d{6}$/.test(password)){ msg.textContent = "كلمة السر يجب أن تتكون من 6 أرقام."; return; }
-
-    msg.textContent = "لحظة...";
+    const f = e.target.elements, phone = digits(f.phone.value), password = digits(f.password.value);
+    if(!/^\d{8}$/.test(phone)){ $("lmsg").textContent = "الرقم 8 أرقام."; return; }
+    if(!/^\d{6}$/.test(password)){ $("lmsg").textContent = "كلمة السر 6 أرقام."; return; }
     try{
-      const call = mode => fetch("/api/auth",{
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({ phone, password, mode })
-      });
+      const call = mode => fetch("/api/auth",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ phone, password, mode }) });
       let r = await call("login");
-      if(r.status === 401){ r = await call("register"); if(r.status === 409){ msg.textContent = "كلمة السر خطأ."; return; } }
-      if(r.ok){
-        const j = await r.json().catch(()=>({}));
-        keepUser({ phone, token: j.token || "" });
-      }else{
-        keepUser({ phone, token: "" });
-      }
-      const b = pendingBike; pendingBike = null;
-      if(b) detail(b, true); else home();
-    }catch{
-      keepUser({ phone, token: "" });
-      const b = pendingBike; pendingBike = null;
-      if(b) detail(b, true); else home();
-    }
+      if(r.status === 401){ r = await call("register"); if(r.status === 409){ $("lmsg").textContent = "كلمة السر خطأ."; return; } }
+      const j = r.ok ? await r.json().catch(()=>({})) : {};
+      keepUser({ phone, token: j.token || "" });
+    }catch{ keepUser({ phone, token: "" }); }
+    const b = pendingBike; pendingBike = null;
+    if(b) detail(b, true); else home();
   };
 }
 
@@ -467,21 +387,8 @@ function adminLogin(){
   setNav("admin");
   topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>لوحة التحكم</b></div>`;
   $("back").onclick = home;
-  appEl.innerHTML = `
-    <div class="box">
-      <h2>دخول الإدارة</h2>
-      <form id="af">
-        <label>مفتاح الأدمن<input name="key" type="password" required value="${adminKey}"></label>
-        <button class="main" type="submit">دخول</button>
-      </form>
-    </div>
-  `;
-  $("af").onsubmit = e => {
-    e.preventDefault();
-    adminKey = e.target.key.value.trim();
-    try{ localStorage.setItem("adminKey", adminKey); }catch{}
-    adminPanel();
-  };
+  appEl.innerHTML = `<div class="box"><h2>دخول الإدارة</h2><form id="af"><label>مفتاح الأدمن<input name="key" type="password" required value="${adminKey}"></label><button class="main" type="submit">دخول</button></form></div>`;
+  $("af").onsubmit = e => { e.preventDefault(); adminKey = e.target.key.value.trim(); try{localStorage.setItem("adminKey",adminKey)}catch{}; adminPanel(); };
 }
 
 function adminPanel(){
@@ -489,99 +396,43 @@ function adminPanel(){
   topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>لوحة التحكم</b><button class="ghost" id="logout">خروج</button></div>`;
   $("back").onclick = home;
   $("logout").onclick = () => { adminKey=""; try{localStorage.removeItem("adminKey")}catch{}; home(); };
-
   appEl.innerHTML = `
     <div class="box">
       <h2>إضافة / تعديل دراجة</h2>
       <form id="df">
-        <label>اختيار للتعديل<select name="editId">
-          <option value="">-- إضافة دراجة جديدة --</option>
-          ${bikes.map(b=>`<option value="${b.id}">${b.id} - ${b.name}</option>`).join("")}
-        </select></label>
+        <label>اختيار للتعديل<select name="editId"><option value="">-- إضافة جديدة --</option>${bikes.map(b=>`<option value="${b.id}">${b.id} - ${b.name}</option>`).join("")}</select></label>
         <label>الاسم<input name="name" required></label>
-        <label>النوع<select name="cat">
-          <option>اقتصادية</option><option>سكوتر</option><option>متوسطة</option><option>غالية</option>
-        </select></label>
+        <label>النوع<select name="cat"><option>اقتصادية</option><option>سكوتر</option><option>متوسطة</option><option>غالية</option></select></label>
+        <label>الوقود<select name="fuel"><option>إيسانس</option><option>كهربائية</option><option>مازوت</option></select></label>
         <label>سعة المحرك (سم³)<input name="cc" type="number" min="0" required value="125"></label>
         <label>السعر (MRU)<input name="price" type="number" min="0" required value="0"></label>
         <label>رابط الصورة<input name="photo" type="url" placeholder="https://..."></label>
-        <label>جملة قصيرة<input name="tagline" maxlength="120" value="خيار يومي للنقل دراجة نارية جديدة."></label>
-        <div class="row-actions">
-          <button class="main" type="submit" style="flex:1">حفظ</button>
-          <button class="ghost" type="button" id="delBike" style="display:none;color:#b91c1c">حذف</button>
-        </div>
+        <div class="row-actions"><button class="main" type="submit" style="flex:1">حفظ</button><button class="ghost" type="button" id="delBike" style="display:none;color:#b91c1c">حذف</button></div>
         <p class="meta" id="dmsg"></p>
       </form>
     </div>
-
-    <div class="box" style="margin-top:14px">
-      <h2>الطلبات (${orders.length})</h2>
-      <div id="ordersList"></div>
-    </div>
+    <div class="box" style="margin-top:14px"><h2>الطلبات (${orders.length})</h2><div id="ordersList"></div></div>
   `;
-
   const df = $("df"), delBtn = $("delBike");
   const loadForm = () => {
-    const id = Number(df.editId.value);
-    const b = bikes.find(x => x.id === id);
-    if(!b){
-      df.name.value=""; df.cat.value="اقتصادية"; df.cc.value=125; df.price.value=0; df.photo.value=""; df.tagline.value="خيار يومي للنقل دراجة نارية جديدة.";
-      delBtn.style.display="none";
-      return;
-    }
-    df.name.value=b.name; df.cat.value=b.cat; df.cc.value=b.cc; df.price.value=b.price; df.photo.value=b.photo||""; df.tagline.value=b.tagline||"";
-    delBtn.style.display="inline-block";
+    const b = bikes.find(x => x.id === Number(df.editId.value));
+    if(!b){ df.name.value=""; df.cat.value="اقتصادية"; df.fuel.value="إيسانس"; df.cc.value=125; df.price.value=0; df.photo.value=""; delBtn.style.display="none"; return; }
+    df.name.value=b.name; df.cat.value=b.cat; df.fuel.value=b.fuel||"إيسانس"; df.cc.value=b.cc; df.price.value=b.price; df.photo.value=b.photo||""; delBtn.style.display="inline-block";
   };
   df.editId.onchange = loadForm;
-
   df.onsubmit = async e => {
     e.preventDefault();
     const editId = Number(df.editId.value);
-    const item = {
-      id: editId || (Math.max(0, ...bikes.map(x=>x.id)) + 1),
-      name: df.name.value.trim(),
-      cat: df.cat.value,
-      cc: Number(df.cc.value) || 0,
-      price: Number(df.price.value) || 0,
-      photo: df.photo.value.trim(),
-      tagline: df.tagline.value.trim()
-    };
-    if(editId) bikes = bikes.map(x => x.id===editId ? item : x);
-    else bikes.unshift(item);
-
+    const prev = bikes.find(x => x.id === editId) || {};
+    const item = { ...prev, id: editId || (Math.max(0,...bikes.map(x=>x.id))+1), name: df.name.value.trim(), cat: df.cat.value, fuel: df.fuel.value, cc: Number(df.cc.value)||0, price: Number(df.price.value)||0, photo: df.photo.value.trim(), state:"جديد" };
+    bikes = editId ? bikes.map(x => x.id===editId ? item : x) : [item, ...bikes];
     const res = await saveServer({ bikes, orders });
     $("dmsg").textContent = res.ok ? "تم الحفظ." : "تم الحفظ محلياً.";
     adminPanel();
   };
-
-  delBtn.onclick = async () => {
-    const editId = Number(df.editId.value);
-    if(!editId) return;
-    bikes = bikes.filter(x => x.id !== editId);
-    await saveServer({ bikes, orders });
-    adminPanel();
-  };
-
-  const oList = $("ordersList");
-  oList.innerHTML = orders.length ? orders.map((o, idx) => `
-    <div class="order-item">
-      <div class="order-id">${o.id} — ${o.bikeName}</div>
-      <div class="meta">${o.name} • ${o.phone} • بنكيلي</div>
-      <div class="meta">الإجمالي: ${fmtMRU(o.total)} | 50%: ${fmtMRU(o.deposit)}</div>
-      <label style="margin-top:6px">الحالة
-        <select data-oi="${idx}">
-          ${ORDER_STATUSES.map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}
-        </select>
-      </label>
-    </div>
-  `).join("") : `<p class="meta">لا توجد طلبات بعد.</p>`;
-
-  oList.querySelectorAll("select[data-oi]").forEach(sel => {
-    sel.onchange = async () => {
-      orders[Number(sel.dataset.oi)].status = sel.value;
-      await saveServer({ bikes, orders });
-    };
-  });
+  delBtn.onclick = async () => { const id = Number(df.editId.value); if(!id) return; bikes = bikes.filter(x => x.id !== id); await saveServer({ bikes, orders }); adminPanel(); };
+  $("ordersList").innerHTML = orders.length ? orders.map((o,i)=>`<div class="order-item"><div class="order-id">${o.id} — ${o.bikeName}</div><div class="meta">${o.name} • ${o.phone} • بنكيلي</div><label>الحالة<select data-oi="${i}">${ORDER_STATUSES.map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select></label></div>`).join("") : `<p class="meta">لا توجد طلبات بعد.</p>`;
+  $("ordersList").querySelectorAll("select[data-oi]").forEach(s => s.onchange = async () => { orders[Number(s.dataset.oi)].status = s.value; await saveServer({ bikes, orders }); });
 }
 
 syncServer().finally(home);
