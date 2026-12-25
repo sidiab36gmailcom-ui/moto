@@ -43,7 +43,6 @@ main{max-width:1040px;margin:0 auto;padding:12px}
 .meta{font-size:11.5px;color:var(--mute)}
 .tagline{font-size:12px;color:#374151}
 .card .btn{margin-top:auto;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:8px;padding:9px;cursor:pointer;font-size:13px}
-.card .btn.call{background:#181a1f}
 
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;max-width:600px;margin:0 auto}
 .hero-pic{background:#fff;border:1px solid var(--line);border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:12px}
@@ -53,11 +52,10 @@ main{max-width:1040px;margin:0 auto;padding:12px}
 .thumbs img.on{border-color:var(--acc)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}
 dt{color:var(--mute)}dd{margin:0;font-weight:700}
-.demo-note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700;margin-top:10px}
 .main{width:100%;border:0;background:var(--acc);color:#fff;font-weight:800;border-radius:10px;padding:12px;margin-top:10px;cursor:pointer;font-size:15px}
 .main.dark{background:#181a1f}
 label{display:block;margin-top:10px;font-weight:700;font-size:13px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:4px;background:#fff}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:4px;background:#fff}
 .order-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;background:#fafafa}
 .order-id{font-weight:800;color:var(--acc-dark)}
 .row-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -73,53 +71,53 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);borde
 <nav class="bottom-nav" id="nav"></nav>
 
 <script>
-const CONTACT_PHONE = "00000000"; // ضع رقم هاتفك في موريتانيا
+const BANKILY_CODE = "000000"; // ضع رمز تاجر بنكيلي الحقيقي
 const ORDER_STATUSES = ["محجوز", "جاهز", "مُسلَّم ومدفوع بالكامل"];
 
 const DEFAULT_BIKES = [
-  {id:1,name:"TVS HLX 100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي بسيط للتنقل داخل المدينة.",photo:""},
-  {id:2,name:"TVS HLX 125",cat:"اقتصادية",cc:125,price:0,tagline:"مناسبة للعمل اليومي والمسافات المتوسطة.",photo:""},
-  {id:3,name:"TVS HLX 150",cat:"اقتصادية",cc:150,price:0,tagline:"قوة إضافية مع الحفاظ على الطابع العملي.",photo:""},
-  {id:4,name:"Bajaj Boxer 100",cat:"اقتصادية",cc:100,price:0,tagline:"تصميم بسيط وسهل الصيانة.",photo:""},
-  {id:5,name:"Bajaj Boxer 150",cat:"اقتصادية",cc:150,price:0,tagline:"مناسبة للأحمال اليومية والطرق المتنوعة.",photo:""},
-  {id:6,name:"Honda Ace 125",cat:"اقتصادية",cc:125,price:0,tagline:"اعتمادية معتادة للاستخدام اليومي.",photo:""},
-  {id:7,name:"Honda CG 125",cat:"اقتصادية",cc:125,price:0,tagline:"موديل معروف بسهولة الاستخدام.",photo:""},
-  {id:8,name:"Haojue 125",cat:"اقتصادية",cc:125,price:0,tagline:"مناسبة للتنقل اليومي المريح.",photo:""},
-  {id:9,name:"Lifan 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار اقتصادي للمشاوير اليومية.",photo:""},
-  {id:10,name:"Yamaha Crux",cat:"اقتصادية",cc:106,price:0,tagline:"خفيفة وسهلة القيادة في الشوارع.",photo:""},
-  {id:11,name:"Yamaha YBR 125",cat:"اقتصادية",cc:125,price:0,tagline:"توازن جيد بين الراحة والبساطة.",photo:""},
-  {id:12,name:"Docker C50",cat:"اقتصادية",cc:50,price:0,tagline:"مناسبة للمشاوير القصيرة داخل الحي.",photo:""},
-  {id:13,name:"Docker C100",cat:"اقتصادية",cc:100,price:0,tagline:"عملية وخفيفة للتنقل السريع.",photo:""},
-  {id:14,name:"Peugeot 103",cat:"اقتصادية",cc:49,price:0,tagline:"كلاسيكية خفيفة للاستخدام البسيط.",photo:""},
-  {id:15,name:"Jakarta (جاكرتا)",cat:"اقتصادية",cc:125,price:0,tagline:"خيار عملي للتنقل اليومي.",photo:""},
+  {id:1,name:"TVS HLX 100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:2,name:"TVS HLX 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:3,name:"TVS HLX 150",cat:"اقتصادية",cc:150,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:4,name:"Bajaj Boxer 100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:5,name:"Bajaj Boxer 150",cat:"اقتصادية",cc:150,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:6,name:"Honda Ace 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:7,name:"Honda CG 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:8,name:"Haojue 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:9,name:"Lifan 125",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:10,name:"Yamaha Crux",cat:"اقتصادية",cc:106,price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:11,name:"Yamaha YBR 125",cat:"اقتصادية",cc:125,price:0,tagline:"ياماها — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:12,name:"Docker C50",cat:"اقتصادية",cc:50,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:13,name:"Docker C100",cat:"اقتصادية",cc:100,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:14,name:"Peugeot 103",cat:"اقتصادية",cc:50,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:15,name:"Jakarta (جاكرتا)",cat:"اقتصادية",cc:125,price:0,tagline:"خيار يومي للنقل دراجة نارية جديدة.",photo:""},
 
-  {id:16,name:"Kymco Agility 125",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر سهل القيادة داخل الزحام.",photo:""},
-  {id:17,name:"SYM Symphony",cat:"سكوتر",cc:125,price:0,tagline:"مريح للتنقل اليومي بهدوء.",photo:""},
-  {id:18,name:"Honda PCX 125",cat:"سكوتر",cc:125,price:0,tagline:"حضور عصري وقيادة سلسة.",photo:""},
-  {id:19,name:"Honda SH 150",cat:"سكوتر",cc:150,price:0,tagline:"سكوتر عملي للمدينة والضواحي.",photo:""},
-  {id:20,name:"Yamaha NMAX 155",cat:"سكوتر",cc:155,price:0,tagline:"مناسب للتنقل السريع والمريح.",photo:""},
-  {id:21,name:"Yamaha XMAX 300",cat:"سكوتر",cc:300,price:0,tagline:"سكوتر أوسع للرحلات داخل وخارج المدينة.",photo:""},
-  {id:22,name:"Yamaha TMAX",cat:"سكوتر",cc:560,price:0,tagline:"فئة سكوتر عليا بتصميم رياضي.",photo:""},
-  {id:23,name:"Vespa Primavera",cat:"سكوتر",cc:150,price:0,tagline:"إطلالة كلاسيكية أنيقة للمدينة.",photo:""},
+  {id:16,name:"Kymco Agility 125",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:17,name:"SYM Symphony",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:18,name:"Honda PCX 125",cat:"سكوتر",cc:125,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:19,name:"Honda SH 150",cat:"سكوتر",cc:150,price:0,tagline:"سكوتر — خيار يومي للنقل دراجة نارية جديدة.",photo:""},
+  {id:20,name:"Yamaha NMAX 155",cat:"سكوتر",cc:155,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:21,name:"Yamaha XMAX 300",cat:"سكوتر",cc:300,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:22,name:"Yamaha TMAX",cat:"سكوتر",cc:560,price:0,tagline:"ياماها سكوتر — دراجة نارية جديدة.",photo:""},
+  {id:23,name:"Vespa Primavera",cat:"سكوتر",cc:150,price:0,tagline:"سكوتر — دراجة نارية جديدة.",photo:""},
 
-  {id:24,name:"Bajaj Pulsar 150",cat:"متوسطة",cc:150,price:0,tagline:"مظهر رياضي للاستخدام اليومي.",photo:""},
-  {id:25,name:"Bajaj Pulsar NS200",cat:"متوسطة",cc:200,price:0,tagline:"حضور نشيط للطرق المعبدة.",photo:""},
-  {id:26,name:"TVS Apache RTR 160",cat:"متوسطة",cc:160,price:0,tagline:"تصميم شبابي واستجابة عملية.",photo:""},
-  {id:27,name:"Benelli 180S",cat:"متوسطة",cc:180,price:0,tagline:"طابع عصري للتنقل اليومي.",photo:""},
-  {id:28,name:"Honda XR 150L",cat:"متوسطة",cc:150,price:0,tagline:"مناسبة للطرق الرملية وغير الممهدة.",photo:""},
-  {id:29,name:"Yamaha DT 125",cat:"متوسطة",cc:125,price:0,tagline:"مناسبة للطرق الرملية والمفتوحة.",photo:""},
-  {id:30,name:"Royal Enfield Classic 350",cat:"متوسطة",cc:349,price:0,tagline:"طابع كلاسيكي مميز.",photo:""},
-  {id:31,name:"Royal Enfield Himalayan",cat:"متوسطة",cc:411,price:0,tagline:"مناسبة للمسافات والطرق المتنوعة.",photo:""},
-  {id:32,name:"Yamaha MT-03",cat:"متوسطة",cc:321,price:0,tagline:"تصميم مكشوف خفيف الحركة.",photo:""},
-  {id:33,name:"Benelli TRK 502X",cat:"متوسطة",cc:500,price:0,tagline:"مناسبة للسفر والطرق الطويلة.",photo:""},
+  {id:24,name:"Bajaj Pulsar 150",cat:"متوسطة",cc:150,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:25,name:"Bajaj Pulsar NS200",cat:"متوسطة",cc:200,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:26,name:"TVS Apache RTR 160",cat:"متوسطة",cc:160,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:27,name:"Benelli 180S",cat:"متوسطة",cc:180,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:28,name:"Honda XR 150L",cat:"متوسطة",cc:150,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:29,name:"Yamaha DT 125",cat:"متوسطة",cc:125,price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:30,name:"Royal Enfield Classic 350",cat:"متوسطة",cc:350,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:31,name:"Royal Enfield Himalayan",cat:"متوسطة",cc:411,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:32,name:"Yamaha MT-03",cat:"متوسطة",cc:321,price:0,tagline:"ياماها متوسطة — دراجة نارية جديدة.",photo:""},
+  {id:33,name:"Benelli TRK 502X",cat:"متوسطة",cc:500,price:0,tagline:"فئة متوسطة — دراجة نارية جديدة.",photo:""},
 
-  {id:34,name:"CFMoto 650 MT",cat:"غالية",cc:649,price:0,tagline:"فئة كبيرة للرحلات الطويلة.",photo:""},
-  {id:35,name:"Yamaha MT-07",cat:"غالية",cc:689,price:0,tagline:"فئة قوية بتصميم عصري.",photo:""},
-  {id:36,name:"Kawasaki Z900",cat:"غالية",cc:948,price:0,tagline:"فئة كبيرة لعشاق الأداء العالي.",photo:""},
-  {id:37,name:"Yamaha R1",cat:"غالية",cc:998,price:0,tagline:"تصميم مستوحى من الحلبات.",photo:""},
-  {id:38,name:"Honda X-ADV",cat:"غالية",cc:745,price:0,tagline:"تجمع بين طابع السكوتر والمغامرة.",photo:""},
-  {id:39,name:"Honda Africa Twin",cat:"غالية",cc:1084,price:0,tagline:"فئة كبيرة للمسارات الطويلة.",photo:""},
-  {id:40,name:"Honda Gold Wing",cat:"غالية",cc:1833,price:0,tagline:"فئة فاخرة للرحلات الطويلة.",photo:""}
+  {id:34,name:"CFMoto 650 MT",cat:"غالية",cc:650,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:35,name:"Yamaha MT-07",cat:"غالية",cc:689,price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:36,name:"Kawasaki Z900",cat:"غالية",cc:948,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:37,name:"Yamaha R1",cat:"غالية",cc:1000,price:0,tagline:"ياماها كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:38,name:"Honda X-ADV",cat:"غالية",cc:750,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:39,name:"Honda Africa Twin",cat:"غالية",cc:1100,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""},
+  {id:40,name:"Honda Gold Wing",cat:"غالية",cc:1800,price:0,tagline:"فئة كبيرة — دراجة نارية جديدة.",photo:""}
 ];
 
 const CAT_COLORS = {"اقتصادية":"#2563eb","سكوتر":"#0d9488","متوسطة":"#ea580c","غالية":"#111827"};
@@ -155,15 +153,22 @@ const fmtMRU = n => Number(n).toLocaleString("en-US") + " MRU";
 
 let bikes = structuredClone(DEFAULT_BIKES);
 let orders = [];
-let q = "", cat = "الكل";
-let adminKey = "";
+let user = null;
+let q = "", cat = "الكل", pendingBike = null, adminKey = "";
+
+try{ user = JSON.parse(localStorage.getItem("moto_user_v1") || "null"); }catch{}
 try{ adminKey = localStorage.getItem("adminKey") || ""; }catch{}
 try{
-  const savedBikes = JSON.parse(localStorage.getItem("moto_bikes_v2") || "null");
-  if(Array.isArray(savedBikes) && savedBikes.length) bikes = savedBikes;
-  const savedOrders = JSON.parse(localStorage.getItem("moto_orders_v2") || "[]");
-  if(Array.isArray(savedOrders)) orders = savedOrders;
+  const sb = JSON.parse(localStorage.getItem("moto_bikes_v2") || "null");
+  if(Array.isArray(sb) && sb.length) bikes = sb;
+  const so = JSON.parse(localStorage.getItem("moto_orders_v2") || "[]");
+  if(Array.isArray(so)) orders = so;
 }catch{}
+
+function keepUser(u){
+  user = u;
+  try{ u ? localStorage.setItem("moto_user_v1", JSON.stringify(u)) : localStorage.removeItem("moto_user_v1"); }catch{}
+}
 
 function persistLocal(){
   try{
@@ -177,11 +182,8 @@ async function syncServer(){
     const r = await fetch("/api/admin");
     if(!r.ok) return;
     const j = await r.json();
-    if(Array.isArray(j.bikes) && j.bikes.length){
-      bikes = j.bikes;
-    }else if(j.prices){
-      bikes = bikes.map(b => ({...b, price: Number(j.prices[b.id] ?? b.price) || 0}));
-    }
+    if(Array.isArray(j.bikes) && j.bikes.length) bikes = j.bikes;
+    else if(j.prices) bikes = bikes.map(b => ({...b, price: Number(j.prices[b.id] ?? b.price) || 0}));
     if(Array.isArray(j.orders)) orders = j.orders;
     persistLocal();
   }catch{}
@@ -189,17 +191,16 @@ async function syncServer(){
 
 async function saveServer(payload){
   persistLocal();
-  if(!adminKey) return { ok:false, localOnly:true };
+  if(!adminKey) return { ok:false };
   try{
     const r = await fetch("/api/admin",{
       method:"POST",
       headers:{"Content-Type":"application/json","x-admin-key":adminKey},
       body:JSON.stringify(payload)
     });
-    const j = await r.json().catch(()=>({}));
-    return { ok:r.ok, error:j.error };
+    return { ok:r.ok };
   }catch{
-    return { ok:false, localOnly:true };
+    return { ok:false };
   }
 }
 
@@ -207,11 +208,11 @@ function setNav(active){
   navEl.innerHTML = `
     <button class="${active==='home'?'on':''}" id="nvHome">السوق</button>
     <button class="${active==='admin'?'on':''}" id="nvAdmin">لوحة التحكم</button>
-    <button class="${active==='acc'?'on':''}" id="nvAcc">${adminKey ? 'أدمن نشط' : 'دخول'}</button>
+    <button class="${active==='acc'?'on':''}" id="nvAcc">${user ? user.phone : 'دخول'}</button>
   `;
   $("nvHome").onclick = () => { cat="الكل"; home(); };
   $("nvAdmin").onclick = () => adminKey ? adminPanel() : adminLogin();
-  $("nvAcc").onclick = () => adminKey ? adminPanel() : adminLogin();
+  $("nvAcc").onclick = () => user ? accountView() : loginView();
 }
 
 function home(){
@@ -223,13 +224,13 @@ function home(){
         <input id="q" type="search" placeholder="ابحث عن دراجة..." value="${q.replace(/"/g,'&quot;')}">
         <button type="submit">بحث</button>
       </form>
-      <button class="ghost" id="topAdm">${adminKey ? 'التحكم' : 'دخول'}</button>
+      <button class="ghost" id="topBtn">${user ? 'خروج' : 'دخول'}</button>
     </div>
   `;
   $("logo").onclick = () => { q=""; cat="الكل"; home(); };
   $("sf").onsubmit = e => { e.preventDefault(); q=$("q").value; drawGrid(); };
   $("q").oninput = () => { q=$("q").value; drawGrid(); };
-  $("topAdm").onclick = () => adminKey ? adminPanel() : adminLogin();
+  $("topBtn").onclick = () => { if(user){ keepUser(null); home(); } else loginView(); };
 
   const cats = ["الكل","اقتصادية","سكوتر","متوسطة","غالية"];
   appEl.innerHTML = `
@@ -252,27 +253,22 @@ function drawGrid(){
       <div class="sec-title"><span>${g}</span><small class="meta">${items.length} دراجة</small></div>
       <div class="grid">
         ${items.map(b => {
-          const hasPrice = Number(b.price) > 0;
-          const half = Math.round(Number(b.price) / 2);
+          const total = Number(b.price) || 0;
+          const half = Math.round(total / 2);
           const img = b.photo || sketchBike(b.cat, false);
           return `
             <article class="card" data-id="${b.id}">
               <div class="pic"><img src="${img}" alt="${b.name}" loading="lazy" onerror="this.src='${sketchBike(b.cat,false)}'"></div>
               <div class="body">
-                <div class="price-big">${hasPrice ? fmtMRU(b.price) : "اتصل بنا"}</div>
-                ${hasPrice ? `
-                  <div class="split">
-                    <span>ادفع الآن (50%): <b>${fmtMRU(half)}</b></span>
-                    <span>عند الاستلام (50%): <b>${fmtMRU(Number(b.price) - half)}</b></span>
-                  </div>
-                ` : `<div class="split"><span>السعر غير محدد حالياً</span></div>`}
+                <div class="price-big">${fmtMRU(total)}</div>
+                <div class="split">
+                  <span>ادفع الآن (50%): <b>${fmtMRU(half)}</b></span>
+                  <span>عند الاستلام (50%): <b>${fmtMRU(total - half)}</b></span>
+                </div>
                 <div class="name">${b.name}</div>
                 <div class="meta">${b.cat} • ${b.cc} سم³</div>
                 <div class="tagline">${b.tagline || ""}</div>
-                ${hasPrice
-                  ? `<button type="button" class="btn" data-book="${b.id}">احجزها الآن</button>`
-                  : `<button type="button" class="btn call" data-call="${b.id}">اتصل بنا</button>`
-                }
+                <button type="button" class="btn" data-buy="${b.id}">اشتري الآن</button>
               </div>
             </article>
           `;
@@ -283,19 +279,16 @@ function drawGrid(){
 
   $("sections").querySelectorAll(".card").forEach(card => {
     const b = bikes.find(x => x.id === Number(card.dataset.id));
-    card.onclick = () => detail(b);
-    const bookBtn = card.querySelector("[data-book]");
-    if(bookBtn) bookBtn.onclick = e => { e.stopPropagation(); detail(b, true); };
-    const callBtn = card.querySelector("[data-call]");
-    if(callBtn) callBtn.onclick = e => { e.stopPropagation(); alert("للاستفسار عن " + b.name + " اتصل على: " + CONTACT_PHONE); };
+    card.onclick = () => detail(b, false);
+    card.querySelector("[data-buy]").onclick = e => { e.stopPropagation(); detail(b, true); };
   });
 }
 
-function detail(b, focusForm=false){
+function detail(b, openPay=false){
   scrollTo(0,0);
   setNav("home");
-  const hasPrice = Number(b.price) > 0;
-  const half = Math.round(Number(b.price) / 2);
+  const total = Number(b.price) || 0;
+  const half = Math.round(total / 2);
   const p1 = b.photo || sketchBike(b.cat, false);
   const p2 = b.photo || sketchBike(b.cat, true);
 
@@ -309,27 +302,18 @@ function detail(b, focusForm=false){
         <img src="${p1}" class="on" alt="زاوية 1">
         <img src="${p2}" alt="زاوية 2">
       </div>
-      <div class="price-big" style="margin-top:12px">${hasPrice ? fmtMRU(b.price) : "اتصل بنا"}</div>
+      <div class="price-big" style="margin-top:12px">${fmtMRU(total)}</div>
       <p class="tagline">${b.tagline || ""}</p>
       <dl>
         <dt>الاسم</dt><dd>${b.name}</dd>
         <dt>النوع</dt><dd>${b.cat}</dd>
         <dt>سعة المحرك</dt><dd>${b.cc} سم³</dd>
+        <dt>طريقة الدفع</dt><dd>بنكيلي (رمز التاجر: ${BANKILY_CODE})</dd>
+        <dt>ادفع الآن (50%)</dt><dd>${fmtMRU(half)}</dd>
+        <dt>عند الاستلام (50%)</dt><dd>${fmtMRU(total - half)}</dd>
       </dl>
-      ${hasPrice ? `
-        <div class="split" style="font-size:13px;padding:10px">
-          <span>ادفع الآن (50%): <b>${fmtMRU(half)}</b></span>
-          <span>عند الاستلام (50%): <b>${fmtMRU(Number(b.price) - half)}</b></span>
-        </div>
-        <div class="demo-note">تنبيه: هذا دفع تجريبي لـ 50% ولا يُسحب أي مال حقيقي.</div>
-        <form id="bf">
-          <label>الاسم<input name="name" required maxlength="80"></label>
-          <label>رقم الهاتف<input name="phone" type="tel" required maxlength="25"></label>
-          <label>المدينة<input name="city" required maxlength="60" placeholder="نواكشوط / نواذيبو..."></label>
-          <button class="main" type="submit">ملخص وتأكيد حجز 50% (تجريبي)</button>
-        </form>
-        <div id="summary"></div>
-      ` : `<a class="main dark" style="display:block;text-align:center;text-decoration:none" href="tel:${CONTACT_PHONE}">اتصل بنا (${CONTACT_PHONE})</a>`}
+      <button class="main" id="payBankily">دفع الآن عبر بنكيلي</button>
+      <div id="payBox"></div>
     </div>
   `;
 
@@ -340,69 +324,159 @@ function detail(b, focusForm=false){
     im.classList.add("on");
   });
 
-  if(hasPrice){
-    const form = $("bf");
-    if(focusForm) form.name.focus();
-    form.onsubmit = e => {
-      e.preventDefault();
-      const data = {
-        name: form.name.value.trim(),
-        phone: digits(form.phone.value),
-        city: form.city.value.trim()
+  const openForm = () => {
+    if(!user){
+      pendingBike = b;
+      loginView();
+      return;
+    }
+    renderBankilyForm(b, half, total - half);
+  };
+
+  $("payBankily").onclick = openForm;
+  if(openPay) openForm();
+}
+
+function renderBankilyForm(b, half, rem){
+  $("payBox").innerHTML = `
+    <div class="box" style="margin-top:12px;background:#f9fafb">
+      <b>الدفع عبر بنكيلي — رمز التاجر: ${BANKILY_CODE}</b>
+      <div class="meta">المبلغ المطلوب الآن (50%): <b>${fmtMRU(half)}</b> • المتبقي عند الاستلام: <b>${fmtMRU(rem)}</b></div>
+      <form id="bf">
+        <label>الاسم<input name="name" required maxlength="80"></label>
+        <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required value="${user.phone || ''}"></label>
+        <label>لقطة شاشة التحويل<input name="shot" type="file" accept="image/*" required></label>
+        <button class="main" type="submit">تأكيد وإرسال الطلب</button>
+        <p class="meta" id="bmsg"></p>
+      </form>
+    </div>
+  `;
+
+  $("bf").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target.elements, msg = $("bmsg"), btn = e.target.querySelector("button");
+    const phone = digits(f.phone.value);
+    if(!/^\d{8}$/.test(phone)){ msg.textContent = "أدخل رقم هاتف موريتاني من 8 أرقام."; return; }
+    btn.disabled = true; msg.textContent = "جارٍ الإرسال...";
+    try{
+      const bmp = await createImageBitmap(f.shot.files[0]);
+      const k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas");
+      c.width = bmp.width * k; c.height = bmp.height * k;
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const shot = c.toDataURL("image/jpeg", .8).split(",")[1];
+
+      const id = "ORD-" + Date.now().toString().slice(-6);
+      const order = {
+        id,
+        bikeId: b.id,
+        bikeName: b.name,
+        pay: "بنكيلي",
+        total: Number(b.price) || 0,
+        deposit: half,
+        remaining: rem,
+        status: "محجوز",
+        name: f.name.value.trim(),
+        phone,
+        createdAt: new Date().toLocaleString("ar-MR")
       };
-      $("summary").innerHTML = `
-        <div class="box" style="margin-top:12px;background:#f9fafb">
-          <b>ملخص الطلب</b>
-          <dl>
-            <dt>الدراجة</dt><dd>${b.name}</dd>
-            <dt>العميل</dt><dd>${data.name} (${data.phone})</dd>
-            <dt>المدينة</dt><dd>${data.city}</dd>
-            <dt>الدفع التجريبي (50%)</dt><dd>${fmtMRU(half)}</dd>
-            <dt>عند الاستلام (50%)</dt><dd>${fmtMRU(Number(b.price) - half)}</dd>
-          </dl>
-          <div class="demo-note">لن يتم سحب أي أموال — تأكيد الحجز التجريبي فقط.</div>
-          <button class="main" id="confirmOrder">إتمام الدفع التجريبي (50%)</button>
-        </div>
-      `;
-      $("confirmOrder").onclick = async () => {
-        const id = "ORD-" + Date.now().toString().slice(-6);
-        const order = {
-          id,
-          bikeId: b.id,
-          bikeName: b.name,
-          total: Number(b.price),
-          deposit: half,
-          remaining: Number(b.price) - half,
-          status: "محجوز",
-          ...data,
-          createdAt: new Date().toLocaleString("ar-MR")
-        };
-        orders.unshift(order);
-        await saveServer({ bikes, orders });
-        $("summary").innerHTML = `
-          <div class="demo-note" style="background:#ecfdf5;border-color:#a7f3d0;color:#065f46">
-            تم تسجيل الحجز التجريبي بنجاح. رقم الطلب: <span class="order-id">${id}</span> — الحالة: محجوز.
-          </div>
-        `;
-      };
-    };
-  }
+      orders.unshift(order);
+      await saveServer({ bikes, orders });
+
+      // إرسال اختياري إلى /api/order إذا كان مفعلاً في الخادم
+      fetch("/api/order",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          token: user.token || "",
+          bike: b.name,
+          price: b.price || 0,
+          pay: "بنكيلي",
+          name: order.name,
+          phone,
+          shot
+        })
+      }).catch(()=>{});
+
+      msg.innerHTML = `تم إرسال الطلب. رقم الطلب: <span class="order-id">${id}</span>`;
+    }catch{
+      btn.disabled = false;
+      msg.textContent = "تعذر إرسال الطلب، حاول مرة أخرى.";
+    }
+  };
+}
+
+function loginView(){
+  scrollTo(0,0);
+  setNav("acc");
+  topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>تسجيل الدخول</b></div>`;
+  $("back").onclick = () => { pendingBike = null; home(); };
+  appEl.innerHTML = `
+    <div class="box">
+      <h2>تسجيل الدخول</h2>
+      <form id="lf">
+        <label>رقم الهاتف (8 أرقام)<input name="phone" type="tel" inputmode="numeric" pattern="\\d{8}" maxlength="8" required autocomplete="username"></label>
+        <label>كلمة السر (6 أرقام)<input name="password" type="password" inputmode="numeric" pattern="\\d{6}" maxlength="6" required autocomplete="current-password"></label>
+        <button class="main" type="submit">دخول</button>
+        <p class="meta" id="lmsg"></p>
+      </form>
+    </div>
+  `;
+  $("lf").onsubmit = async e => {
+    e.preventDefault();
+    const f = e.target.elements, msg = $("lmsg");
+    const phone = digits(f.phone.value);
+    const password = digits(f.password.value);
+    if(!/^\d{8}$/.test(phone)){ msg.textContent = "رقم الهاتف يجب أن يتكون من 8 أرقام."; return; }
+    if(!/^\d{6}$/.test(password)){ msg.textContent = "كلمة السر يجب أن تتكون من 6 أرقام."; return; }
+
+    msg.textContent = "لحظة...";
+    try{
+      const call = mode => fetch("/api/auth",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ phone, password, mode })
+      });
+      let r = await call("login");
+      if(r.status === 401){ r = await call("register"); if(r.status === 409){ msg.textContent = "كلمة السر خطأ."; return; } }
+      if(r.ok){
+        const j = await r.json().catch(()=>({}));
+        keepUser({ phone, token: j.token || "" });
+      }else{
+        keepUser({ phone, token: "" });
+      }
+      const b = pendingBike; pendingBike = null;
+      if(b) detail(b, true); else home();
+    }catch{
+      keepUser({ phone, token: "" });
+      const b = pendingBike; pendingBike = null;
+      if(b) detail(b, true); else home();
+    }
+  };
+}
+
+function accountView(){
+  setNav("acc");
+  topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>حسابي</b></div>`;
+  $("back").onclick = home;
+  appEl.innerHTML = `<div class="box"><b>رقم الهاتف:</b> ${user.phone}<button class="main dark" id="out">خروج</button></div>`;
+  $("out").onclick = () => { keepUser(null); home(); };
 }
 
 function adminLogin(){
   setNav("admin");
-  topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>دخول لوحة التحكم</b></div>`;
+  topEl.innerHTML = `<div class="bar"><button class="ghost" id="back">رجوع</button><b>لوحة التحكم</b></div>`;
   $("back").onclick = home;
   appEl.innerHTML = `
     <div class="box">
       <h2>دخول الإدارة</h2>
-      <form id="lf">
-        <label>مفتاح الأدمن السري (ADMIN_SECRET)<input name="key" type="password" required value="${adminKey}"></label>
+      <form id="af">
+        <label>مفتاح الأدمن<input name="key" type="password" required value="${adminKey}"></label>
         <button class="main" type="submit">دخول</button>
       </form>
     </div>
   `;
-  $("lf").onsubmit = e => {
+  $("af").onsubmit = e => {
     e.preventDefault();
     adminKey = e.target.key.value.trim();
     try{ localStorage.setItem("adminKey", adminKey); }catch{}
@@ -420,7 +494,7 @@ function adminPanel(){
     <div class="box">
       <h2>إضافة / تعديل دراجة</h2>
       <form id="df">
-        <label>اختر لتعديل (أو اتركه "جديد" لإضافة)<select name="editId">
+        <label>اختيار للتعديل<select name="editId">
           <option value="">-- إضافة دراجة جديدة --</option>
           ${bikes.map(b=>`<option value="${b.id}">${b.id} - ${b.name}</option>`).join("")}
         </select></label>
@@ -429,11 +503,11 @@ function adminPanel(){
           <option>اقتصادية</option><option>سكوتر</option><option>متوسطة</option><option>غالية</option>
         </select></label>
         <label>سعة المحرك (سم³)<input name="cc" type="number" min="0" required value="125"></label>
-        <label>السعر بالأوقية الجديدة MRU (0 = اتصل بنا)<input name="price" type="number" min="0" required value="0"></label>
-        <label>رابط الصورة (اختياري)<input name="photo" type="url" placeholder="https://..."></label>
-        <label>جملة تسويقية قصيرة<input name="tagline" maxlength="120"></label>
+        <label>السعر (MRU)<input name="price" type="number" min="0" required value="0"></label>
+        <label>رابط الصورة<input name="photo" type="url" placeholder="https://..."></label>
+        <label>جملة قصيرة<input name="tagline" maxlength="120" value="خيار يومي للنقل دراجة نارية جديدة."></label>
         <div class="row-actions">
-          <button class="main" type="submit" style="flex:1">حفظ الدراجة</button>
+          <button class="main" type="submit" style="flex:1">حفظ</button>
           <button class="ghost" type="button" id="delBike" style="display:none;color:#b91c1c">حذف</button>
         </div>
         <p class="meta" id="dmsg"></p>
@@ -441,7 +515,7 @@ function adminPanel(){
     </div>
 
     <div class="box" style="margin-top:14px">
-      <h2>متابعة الطلبات (${orders.length})</h2>
+      <h2>الطلبات (${orders.length})</h2>
       <div id="ordersList"></div>
     </div>
   `;
@@ -451,7 +525,7 @@ function adminPanel(){
     const id = Number(df.editId.value);
     const b = bikes.find(x => x.id === id);
     if(!b){
-      df.name.value=""; df.cat.value="اقتصادية"; df.cc.value=125; df.price.value=0; df.photo.value=""; df.tagline.value="";
+      df.name.value=""; df.cat.value="اقتصادية"; df.cc.value=125; df.price.value=0; df.photo.value=""; df.tagline.value="خيار يومي للنقل دراجة نارية جديدة.";
       delBtn.style.display="none";
       return;
     }
@@ -476,7 +550,7 @@ function adminPanel(){
     else bikes.unshift(item);
 
     const res = await saveServer({ bikes, orders });
-    $("dmsg").textContent = res.ok ? "تم الحفظ على الخادم." : "تم الحفظ محلياً (تحقق من ADMIN_SECRET على الخادم).";
+    $("dmsg").textContent = res.ok ? "تم الحفظ." : "تم الحفظ محلياً.";
     adminPanel();
   };
 
@@ -492,8 +566,8 @@ function adminPanel(){
   oList.innerHTML = orders.length ? orders.map((o, idx) => `
     <div class="order-item">
       <div class="order-id">${o.id} — ${o.bikeName}</div>
-      <div class="meta">${o.name} • ${o.phone} • ${o.city}</div>
-      <div class="meta">الإجمالي: ${fmtMRU(o.total)} | 50% الآن: ${fmtMRU(o.deposit)} | 50% الاستلام: ${fmtMRU(o.remaining)}</div>
+      <div class="meta">${o.name} • ${o.phone} • بنكيلي</div>
+      <div class="meta">الإجمالي: ${fmtMRU(o.total)} | 50%: ${fmtMRU(o.deposit)}</div>
       <label style="margin-top:6px">الحالة
         <select data-oi="${idx}">
           ${ORDER_STATUSES.map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}
