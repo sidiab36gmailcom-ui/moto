@@ -50,7 +50,7 @@ const SHOP="موتو شنقيط";
 const PRICE=50000;
 const BANKILY_CODE="000000"; // ضع رمز التاجر الحقيقي
 const STATUSES=["محجوز","جاهز","مُسلَّم ومدفوع بالكامل"];
-const FIELDS=[["brand","الماركة"],["engine","المحرك"],["power","القوة"],["speed","السرعة القصوى"],["start","التشغيل"],["cooling","التبريد"],["brake","الفرامل"],["weight","الوزن"]];
+const FIELDS=[["brand","الماركة"],["engine","الموطور"],["power","قوة الموطور"],["torque","عزم الموطور"],["gears","الفيتاسات"],["start","الديماراج"],["cooling","تبريد الموطور"],["brake","الفرانات"],["tank","خزان الإيسانس"],["weight","وزن الموتو"]];
 
 // الاسم|الماركة|سم³|حصان|سرعة|أسطوانات|فرامل|تبريد|تشغيل|وزن
 const A="هواء",W="سائل",O="هواء وزيت",E="كهربائي",K="كهربائي + ركل",D="أسطواني",F="قرص أمامي",T="قرص أمامي وخلفي",M="أقراص مزدوجة";
@@ -76,10 +76,28 @@ id:i+1,name,brand,cc,brake,cooling,start,fuel:"إيسانس",
 power:"حوالي "+hp+" حصان",speed:"حوالي "+sp+" كم/س",weight:"حوالي "+kg+" كجم",
 engine:(name==="Yamaha DT 125"||name==="Peugeot 103"?"شوطان":"4 أشواط")+"، عدد الأسطوانات: "+cy}));
 
+// معلومات تمت مراجعتها من الإنترنت
+const K2="بالبوطون وبالرجل";
+const AIR={engine:"4 أشواط، سيلاندر واحد",cooling:"بالريح"};
+const DR="تنبور (Drum) قدام وتالي";
+const VER={
+"TVS HLX 100":{...AIR,cc:"99.7",power:"حوالي 7.5 حصان",torque:"8.2 نيوتن متر",gears:"4",start:K2,brake:DR,tank:"12 لتر",weight:"106 كغ"},
+"TVS HLX 125":{...AIR,cc:"125",power:"حوالي 11 حصان",torque:"حوالي 11 نيوتن متر",gears:"4 ولا 5 على حسب النوع",start:K2,brake:DR,tank:"12 لتر",weight:"115 - 121 كغ"},
+"TVS HLX 150":{...AIR,cc:"147.5",power:"حوالي 12 حصان",torque:"12.3 نيوتن متر",gears:"5",start:K2,brake:"تنبور، وفيها نوع قدامو ديسك",tank:"12 لتر",weight:"119 - 125 كغ"},
+"Bajaj Boxer 100":{...AIR,cc:"99.3",power:"حوالي 8 حصان",torque:"حوالي 8 نيوتن متر",start:"بالرجل، وفيها نوع بالبوطون"},
+"Bajaj Boxer 150":{...AIR,cc:"144.8",power:"حوالي 12 حصان",torque:"12.5 نيوتن متر",start:K2,brake:DR,tank:"11 لتر",weight:"120 - 125 كغ"},
+"Honda Ace 125":{...AIR,cc:"124",power:"حوالي 8.5 حصان",torque:"10.1 نيوتن متر",gears:"4",start:"بالرجل، وفيها نوع بالبوطون",brake:DR,tank:"10 لتر",weight:"110 كغ"},
+"Honda CG 125":{...AIR,cc:"124",power:"حوالي 11 حصان",gears:"4 ولا 5 على حسب النوع"},
+"Yamaha Crux":{...AIR,cc:"106",power:"حوالي 7.6 حصان",torque:"7.5 نيوتن متر",gears:"4",brake:DR,tank:"11 لتر",weight:"113 كغ"},
+"Yamaha YBR 125":{...AIR,cc:"124",power:"حوالي 10 حصان",torque:"9.6 نيوتن متر",gears:"5",brake:"قدام ديسك ولا تنبور، وتالي تنبور",tank:"13 لتر",weight:"118 - 126 كغ"}
+};
+// نمسح المعلومات التقريبية القديمة
+const CLEAR={engine:"",power:"",torque:"",gears:"",start:"",cooling:"",brake:"",tank:"",weight:"",speed:""};
+
 const fix=list=>list.map(b=>{
 const d=DEFAULTS.find(x=>x.name===b.name)||{};
 const own=Object.fromEntries(Object.entries(b).filter(([k,v])=>v!==""&&v!=null));
-return {...d,...own,price:PRICE,state:"جديد"};
+return {...d,...own,...(own.edited?{}:{...CLEAR,...VER[b.name]}),price:PRICE,state:"جديد"};
 });
 
 let bikes=fix(DEFAULTS),orders=[],user=null,q="",adminKey="",pending=null;
@@ -87,15 +105,9 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const money=n=>Number(n).toLocaleString("en-US")+" MRU";
 const digits=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"");
-
-// صورة واحدة لكل دراجة، ويقبل عدة أنواع
-const EXT=["jpg","png","jpeg","JPG","PNG","JPEG"];
-const pic=b=>`<div class="pic"><img src="/${Number(b.id)}.jpg" data-id="" data-n="${Number(b.id)}" data-e="0" alt="${esc(b.name)}" onerror="nextImg(this)"></div>`;
-function nextImg(i){
-const e=Number(i.dataset.e)+1;
-if(e<EXT.length){i.dataset.e=e;i.src="/"+i.dataset.n+"."+EXT[e];}
-else i.outerHTML='<span class="noimg">📷 الصورة قريباً</span>';
-}
+// صورة واحدة لكل دراجة: رقم الدراجة .jpg
+const pic=b=>`<div class="pic"><img src="/${Number(b.id)}.jpg" alt="${esc(b.name)}" loading="lazy" onerror="noImg(this)"></div>`;
+function noImg(i){i.outerHTML='<span class="noimg">📷 التصويرة جاية</span>';}
 
 try{user=JSON.parse(localStorage.getItem("moto_user_v1"));adminKey=localStorage.getItem("adminKey")||"";
 const b=JSON.parse(localStorage.getItem("moto_bikes_v3"));if(b&&b.length)bikes=fix(b);
@@ -127,29 +139,29 @@ $("n3").onclick=()=>user?account():login();
 
 function home(){
 nav();pending=null;scrollTo(0,0);
-$("top").innerHTML=`<div class="bar"><div class="brand">${SHOP}</div><div class="search"><input id="q" type="search" placeholder="ابحث..." value="${esc(q)}"></div></div>`;
+$("top").innerHTML=`<div class="bar"><div class="brand">${SHOP}</div><div class="search"><input id="q" type="search" placeholder="فتش على موتو..." value="${esc(q)}"></div></div>`;
 $("q").oninput=e=>{q=e.target.value;grid();};
 $("app").innerHTML='<div class="grid" id="grid"></div>';
 grid();
 }
 function grid(){
 const list=bikes.filter(b=>b.name.toLowerCase().includes(q.trim().toLowerCase()));
-$("grid").innerHTML=list.map(b=>`<article class="card" data-bike="${b.id}">${pic(b)}<div class="body">
+$("grid").innerHTML=list.map(b=>`<article class="card" data-id="${b.id}">${pic(b)}<div class="body">
 <b>${esc(b.name)}</b><div class="price">${money(PRICE)}</div>
 <div class="meta">جديدة • ${esc(b.fuel)} • ${esc(b.cc)} سم³</div>
-<button class="main">عرض التفاصيل</button></div></article>`).join("")||"<p>لا توجد نتائج.</p>";
-document.querySelectorAll("[data-bike]").forEach(c=>c.onclick=()=>detail(bikes.find(b=>b.id==c.dataset.bike)));
+<button class="main">شوف المعلومات</button></div></article>`).join("")||"<p>لا توجد نتائج.</p>";
+document.querySelectorAll("[data-id]").forEach(c=>c.onclick=()=>detail(bikes.find(b=>b.id==c.dataset.id)));
 }
 
 function detail(b){
 if(!history.state)history.pushState({v:1},"");
 nav();page(b.name);
-const rows=[["الحالة","جديد"],["الوقود",b.fuel],["سعة المحرك",b.cc?b.cc+" سم³":""],...FIELDS.map(([k,l])=>[l,b[k]]),["السعر",money(PRICE)],["الدفع الآن",money(PRICE/2)],["عند الاستلام",money(PRICE/2)]];
+const rows=[["حالة الموتو","جديدة"],["تمشي بـ",b.fuel],["كبر الموطور",b.cc?b.cc+" سم³":""],...FIELDS.map(([k,l])=>[l,b[k]]),["الثمن",money(PRICE)],["تخلص ذرك",money(PRICE/2)],["تخلص ملي تقبضها",money(PRICE/2)]];
 $("app").innerHTML=`<div class="box">${pic(b)}
 <div class="price">${money(PRICE)}</div>
-<button class="main" id="buy">اشتري الآن عبر بنكيلي</button>
+<button class="main" id="buy">اشريها ذرك ببنكيلي</button>
 <div id="pay"></div>
-<table>${rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>`;
+<table>${rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("")}</table><p class="meta">المعلومات تقدر تتبدل من نوع لنوع. قبل لا تخلص، تأكد من البايع.</p></div>`;
 $("buy").onclick=()=>pay(b);
 }
 
@@ -227,7 +239,7 @@ f.nm.value=b.name||"";
 };
 $("df").onsubmit=async e=>{
 e.preventDefault();if(!f.nm.value.trim())return alert("اكتب الاسم");
-const old=cur(),item={...old,id:old?old.id:Math.max(0,...bikes.map(b=>b.id))+1,name:f.nm.value.trim(),fuel:f.fuel.value,cc:f.cc.value.trim(),price:PRICE,state:"جديد"};
+const old=cur(),item={...old,id:old?old.id:Math.max(0,...bikes.map(b=>b.id))+1,name:f.nm.value.trim(),fuel:f.fuel.value,cc:f.cc.value.trim(),price:PRICE,state:"جديد",edited:true};
 FIELDS.forEach(([k])=>item[k]=f[k].value.trim());
 bikes=old?bikes.map(b=>b.id===item.id?item:b):[item,...bikes];
 alert(await save()?"تم الحفظ":"حُفظ على هذا الهاتف فقط");admin();
