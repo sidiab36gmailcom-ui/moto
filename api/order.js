@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // مفاتيح تيليغرام (نموذج تجريبي). غيّر السطر الأول فقط
-const BOT_TOKEN = "ضع_المفتاح_هنا";
+const BOT_TOKEN = "8812598451:AAGeWCb5R_Du_zjNnSgsoEHVJmsfqEzG4qY";
 const CHAT_ID = "8783776588";
 
 function verifyToken(token, secret) {
